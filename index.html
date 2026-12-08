@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洗腎動靜脈廔管（AVF/AVG）全期居家照護網</title>
+<script src="https://cloudflare.com"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background: #f1f5f9; color: #1e293b; padding-bottom: 60px; line-height: 1.5; }
+  header { background: #0369a1; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .nav-wrap { max-width: 640px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .nav-title { font-size: 18px; font-weight: 800; }
+  .nav-sub { font-size: 12px; color: #e0f2fe; margin-top: 2px; }
+  .nav-btns { display: flex; gap: 6px; }
+  .btn-nav { padding: 8px 12px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .btn-nav-active { background: #fff; color: #075985; }
+  .btn-nav-inactive { background: #075985; color: #e0f2fe; }
+  .container { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .hidden { display: none !important; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .alert-card { background: #dc2626; color: #fff; border-radius: 16px; padding: 16px; border: 2px solid #b91c1c; }
+  .alert-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 17px; margin-bottom: 6px; }
+  .badge-dark { background: #991b1b; font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+  .stage-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .badge-blue { background: #e0f2fe; color: #0284c7; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+  .badge-green { background: #d1fae5; color: #065f46; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+  .stage-h2 { font-size: 20px; font-weight: 800; margin-top: 8px; color: #0f172a; }
+  .stage-p { color: #475569; font-size: 15px; margin-top: 6px; }
+  .dev-box { margin-top: 14px; padding: 12px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; }
+  .dev-title { font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 8px; }
+  .dev-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-sm { background: #fff; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+  .sec-title { font-size: 17px; font-weight: 800; border-left: 4px solid #0284c7; padding-left: 10px; margin-bottom: 12px; }
+  .label { display: block; font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .btn-ok { padding: 12px; border-radius: 12px; border: 2px solid #10b981; background: #ecfdf5; color: #065f46; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-err { padding: 12px; border-radius: 12px; border: 2px solid #ef4444; background: #fef2f2; color: #991b1b; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-primary { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #0284c7; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 8px; }
+  .btn-save { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #059669; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 8px; }
+  .input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 16px; background: #fff; }
+  .input-center { text-align: center; font-weight: 700; }
+  .msg-box { margin-top: 10px; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; }
+  .msg-ok { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .msg-err { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
+  .tool-box { padding: 14px; border-radius: 12px; border: 2px solid #e2e8f0; margin-bottom: 12px; }
+  .tool-locked { background: #f1f5f9; border-color: #cbd5e1; opacity: 0.85; }
+  .tool-unlocked { background: #fffbeb; border-color: #fcd34d; }
+  .tool-ex { background: #ecfdf5; border-color: #6ee7b7; }
+  .tool-indigo { background: #eef2ff; border-color: #c7d2fe; }
+  .tool-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .badge-lock { background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+  .badge-open { background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+  .tabs { display: flex; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+  .tab-btn { flex: 1; padding: 12px; border: none; background: #fff; font-size: 15px; font-weight: 700; color: #64748b; cursor: pointer; }
+  .tab-active { color: #0284c7; border-bottom: 3px solid #0284c7; }
+  .qr-area { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .qr-frame { padding: 12px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div>
+      <div id="header-title" class="nav-title">廔管全期居家照護網</div>
+      <div id="patient-badge" class="nav-sub">收案編號：AVF-2026-001</div>
+    </div>
+    <div class="nav-btns">
+      <button onclick="switchMode('patient')" id="btn-mode-patient" class="btn-nav btn-nav-active">病患照護</button>
+      <button onclick="switchMode('admin')" id="btn-mode-admin" class="btn-nav btn-nav-inactive">護理師後台</button>
+    </div>
+  </div>
+</header>
+
+<main id="view-patient" class="container">
+  <section class="alert-card">
+    <div class="alert-head">
+      <span>⚠️ 隨身禁止事項警示卡</span>
+      <span class="badge-dark">就醫時請出示</span>
+    </div>
+    <p id="display-warning-text">本手臂設有洗腎動靜脈廔管！嚴禁在本側手臂【量血壓】、【打針抽血】、【提重物】或【穿緊身衣壓迫】。</p>
+  </section>
+
+  <section class="card">
+    <div class="stage-top">
+      <div>
+        <span class="badge-blue">系統自動判定階段</span>
+        <h2 id="stage-title" class="stage-h2">載入中...</h2>
+      </div>
+      <span id="vessel-tag" class="badge-green">AVF 自體</span>
+    </div>
+    <p id="stage-desc" class="stage-p"></p>
+    <div class="dev-box">
+      <div class="dev-title">🛠️ 開發測試面板（點選模擬病患不同時期）：</div>
+      <div class="dev-btns">
+        <button onclick="simulateState(3, false)" class="btn-sm">術後第 3 天（未拆線）</button>
+        <button onclick="simulateState(14, false)" class="btn-sm">術後第 14 天（成熟訓練）</button>
+        <button onclick="simulateState(60, true)" class="btn-sm">洗腎剛結束（24小時內）</button>
+        <button onclick="simulateState(60, false)" class="btn-sm">洗腎隔日（日常維持期）</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="sec-title">每日 10 秒快篩與血壓紀錄</h3>
+    <div style="margin-bottom: 16px;">
+      <label class="label">1. 輕摸廔管處是否有「沙沙聲/震動感（Thrill）」？</label>
+      <div class="grid-2">
+        <button onclick="checkThrill(true)" class="btn-ok">🟢 有明顯震動（正常）</button>
+        <button onclick="checkThrill(false)" class="btn-err">🔴 變弱或消失（異常）</button>
+      </div>
+      <div id="thrill-alert" class="msg-box hidden"></div>
+    </div>
+    <div>
+      <label class="label">2. 輸入【健側手（無廔管手）】血壓（mmHg）：</label>
+      <div class="grid-3">
+        <input type="number" id="sbp-input" placeholder="收縮壓" class="input input-center">
+        <input type="number" id="dbp-input" placeholder="舒張壓" class="input input-center">
+        <button onclick="calculateMAP()" class="btn-primary" style="margin-top:0;">計算評估</button>
+      </div>
+      <div id="map-result" class="msg-box hidden"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="sec-title" style="border-color:#f59e0b;">居家照護與運動工具</h3>
+    <div id="tool-heat" class="tool-box">
+      <div class="tool-head">
+        <strong>🔥 15 分鐘安全熱敷計時器</strong>
+        <span id="heat-status-badge"></span>
+      </div>
+      <p id="heat-desc" style="font-size:14px;"></p>
+      <div id="heat-action" style="margin-top:10px;"></div>
+    </div>
+
+    <div id="tool-exercise" class="tool-box">
+      <div class="tool-head">
+        <strong>💪 血管成熟運動處方</strong>
+        <span id="exercise-status-badge"></span>
+      </div>
+      <p id="exercise-desc" style="font-size:14px;"></p>
+    </div>
+
+    <div class="tool-box tool-indigo" style="margin-bottom:0;">
+      <div class="tool-head">
+        <strong style="color:#1e1b4b;">⏰ 洗腎當日：止血雙重倒數鬧鐘</strong>
+      </div>
+      <p style="font-size:14px; color:#475569;">拔針加壓後點擊啟動，系統將於 20 分鐘（鬆開止血帶）與 4 小時（撕除紗布）發出提醒。</p>
+      <button onclick="startHemostasisTimer()" class="btn-primary" style="background:#4f46e5;">▶ 我剛拔針結束，啟動止血倒數</button>
+      <p id="timer-status" style="font-size:14px; font-weight:700; color:#4338ca; text-align:center; margin-top:8px;"></p>
+    </div>
+  </section>
+</main>
+
+<main id="view-admin" class="container hidden">
+  <div class="tabs">
+    <button onclick="switchAdminTab('enroll')" id="tab-enroll" class="tab-btn tab-active">1. Day 0 建檔產碼</button>
+    <button onclick="switchAdminTab('cms')" id="tab-cms" class="tab-btn">2. 手機改最新衛教內容</button>
+  </div>
+
+  <section id="admin-panel-enroll" class="card">
+    <h2 class="sec-title">建立病患專屬 QR Code 貼紙（免個資）</h2>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label class="label">收案編號（請勿填寫姓名或身分證）</label>
+        <input type="text" id="input-pt-id" value="AVF-2026-001" class="input">
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="label">血管通路類型</label>
+          <select id="input-vessel-type" class="input">
