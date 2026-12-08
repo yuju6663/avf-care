@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>洗腎動靜脈廔管（AVF/AVG）全期居家照護網</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; }
+    .tab-active { border-bottom: 4px solid #0284c7; color: #0284c7; font-weight: 800; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 pb-20">
+
+  <header class="bg-sky-700 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div>
+        <h1 id="header-title" class="text-lg font-bold">廔管全期居家照護網</h1>
+        <p id="patient-badge" class="text-xs text-sky-100 mt-0.5">收案編號：AVF-2026-001</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="switchMode('patient')" id="btn-mode-patient" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-white text-sky-800 shadow">病患照護</button>
+        <button onclick="switchMode('admin')" id="btn-mode-admin" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-sky-800 text-sky-100">護理師後台</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-patient" class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+
+    <section class="bg-red-600 text-white rounded-2xl p-4 shadow-md border-2 border-red-700">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-extrabold text-lg">⚠️ 隨身禁止事項警示卡</span>
+        <span class="text-xs bg-red-800 px-2 py-0.5 rounded-full">就醫時請出示</span>
+      </div>
+      <p id="display-warning-text" class="text-base font-medium leading-relaxed mt-1">
+        本手臂設有洗腎動靜脈廔管！嚴禁在本側手臂【量血壓】、【打針抽血】、【提重物】或【穿緊身衣壓迫】。
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+      <div class="flex justify-between items-start">
+        <div>
+          <span class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md">系統自動判定階段</span>
+          <h2 id="stage-title" class="text-xl font-extrabold text-slate-900 mt-2">載入中...</h2>
+        </div>
+        <span id="vessel-tag" class="px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800">AVF 自體</span>
+      </div>
+      <p id="stage-desc" class="text-slate-600 text-base mt-2 leading-relaxed"></p>
+
+      <div class="mt-4 pt-3 border-t border-dashed border-slate-200 bg-slate-50 p-3 rounded-xl">
+        <p class="text-xs font-bold text-slate-500 mb-2">🛠️ 開發測試面板（點選模擬病患不同時期）：</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="simulateState(3, false)" class="text-xs bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg">術後第 3 天（未拆線）</button>
+          <button onclick="simulateState(14, false)" class="text-xs bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg">術後第 14 天（成熟訓練）</button>
+          <button onclick="simulateState(60, true)" class="text-xs bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg">洗腎剛結束（24小時內）</button>
+          <button onclick="simulateState(60, false)" class="text-xs bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg">洗腎隔日（日常維持期）</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900 border-l-4 border-sky-600 pl-3">每日 10 秒快篩與血壓紀錄</h3>
+      <div>
+        <label class="block text-sm font-bold text-slate-700 mb-2">1. 輕摸廔管處是否有「沙沙聲/震動感（Thrill）」？</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="checkThrill(true)" class="py-3 px-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold text-base">🟢 有明顯震動（正常）</button>
+          <button onclick="checkThrill(false)" class="py-3 px-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-800 font-bold text-base">🔴 變弱或消失（異常）</button>
+        </div>
+        <div id="thrill-alert" class="hidden mt-3 p-3.5 rounded-xl text-base font-bold"></div>
+      </div>
+      <div class="pt-2">
+        <label class="block text-sm font-bold text-slate-700 mb-2">2. 輸入【健側手（無廔管手）】血壓（mmHg）：</label>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" id="sbp-input" placeholder="收縮壓 (高)" class="border border-slate-300 rounded-xl p-3 text-base text-center font-bold">
+          <input type="number" id="dbp-input" placeholder="舒張壓 (低)" class="border border-slate-300 rounded-xl p-3 text-base text-center font-bold">
+          <button onclick="calculateMAP()" class="bg-sky-600 text-white rounded-xl font-bold text-base">計算評估</button>
+        </div>
+        <div id="map-result" class="hidden mt-3 p-3.5 rounded-xl text-base font-bold"></div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900 border-l-4 border-amber-500 pl-3">居家照護與運動工具</h3>
+      <div id="tool-heat" class="p-4 rounded-xl border-2">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-lg">🔥 15 分鐘安全熱敷計時器</h4>
+          <span id="heat-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <p id="heat-desc" class="text-sm mt-1"></p>
+        <div id="heat-action" class="mt-3"></div>
+      </div>
+
+      <div id="tool-exercise" class="p-4 rounded-xl border-2">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-lg">💪 血管成熟運動處方</h4>
+          <span id="exercise-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <p id="exercise-desc" class="text-sm mt-1"></p>
+      </div>
+
+      <div class="p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50">
+        <h4 class="font-bold text-lg text-indigo-950">⏰ 洗腎當日：止血雙重倒數鬧鐘</h4>
+        <p class="text-sm text-slate-600 mt-1">拔針加壓後點擊啟動，系統將於 20 分鐘（鬆開止血帶）與 4 小時（撕除紗布）發出提醒。</p>
+        <button onclick="startHemostasisTimer()" class="mt-3 w-full py-3 bg-indigo-600 text-white rounded-xl font-bold text-base">
+          ▶ 我剛拔針結束，啟動止血倒數
+        </button>
+        <p id="timer-status" class="text-sm font-bold text-indigo-700 mt-2 text-center"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="view-admin" class="hidden max-w-2xl mx-auto px-4 pt-4 space-y-5">
+    <div class="bg-white rounded-xl shadow-sm flex border-b border-slate-200 overflow-hidden">
+      <button onclick="switchAdminTab('enroll')" id="tab-enroll" class="flex-1 py-3 text-center text-sm tab-active">1. Day 0 建檔產碼</button>
+      <button onclick="switchAdminTab('cms')" id="tab-cms" class="flex-1 py-3 text-center text-sm text-slate-500 font-bold">2. 手機改最新衛教內容</button>
+    </div>
+
+    <section id="admin-panel-enroll" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">建立病患專屬 QR Code 貼紙（免個資去識別化）</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">收案編號（請勿填寫姓名或身分證）</label>
+          <input type="text" id="input-pt-id" value="AVF-2026-001" class="w-full border border-slate-300 rounded-xl p-3 text-base">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">血管通路類型</label>
+            <select id="input-vessel-type" class="w-full border border-slate-300 rounded-xl p-3 text-base bg-white">
+              <option value="AVF">AVF 自體動靜脈廔管</option>
+              <option value="AVG">AVG 人工血管</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">手術日期</label>
+            <input type="date" id="input-op-date" class="w-full border border-slate-300 rounded-xl p-3 text-base">
+          </div>
+        </div>
+        <button onclick="generatePatientQR()" class="w-full py-3.5 bg-sky-600 text-white rounded-xl font-bold text-base shadow">
+          產生專屬 QR Code 並套用至預覽
+        </button>
+      </div>
+      <div id="qr-output-box" class="hidden pt-4 border-t border-slate-200 flex flex-col items-center text-center">
+        <div id="qrcode-canvas" class="p-3 bg-white border-2 border-slate-300 rounded-xl shadow-sm"></div>
+        <p id="qr-caption" class="text-sm font-bold text-slate-800 mt-2"></p>
+        <p class="text-xs text-slate-500 mt-1">病患手機掃碼後自動記憶設定，無需下載 App 或註冊帳號</p>
+      </div>
+    </section>
+
+    <section id="admin-panel-cms" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-extrabold text-slate-900">即時修改網站最新資訊</h2>
+        <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-bold">手機/電腦雙端同步</span>
+      </div>
+      <p class="text-sm text-slate-600">在此修改文字與警戒數值後，點擊下方儲存，病患端畫面將立即更新為最新資訊。</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">網站頂部標題</label>
+          <input type="text" id="cms-title" class="w-full border border-slate-300 rounded-xl p-3 text-base">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">隨身禁止事項警示卡內容</label>
+          <textarea id="cms-warning" rows="3" class="w-full border border-slate-300 rounded-xl p-3 text-base"></textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">MAP 低血壓預警值 (mmHg)</label>
+            <input type="number" id="cms-map-limit" class="w-full border border-slate-300 rounded-xl p-3 text-base">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">熱敷建議分鐘數</label>
