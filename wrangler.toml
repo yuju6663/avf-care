@@ -2,10 +2,13 @@ name = "avf-care"
 main = "worker.js"
 compatibility_date = "2024-12-01"
 
+[assets]
+directory = "./"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "avf-care-db"
-database_id = "貼上你的D1資料庫ID"
+database_id = "2803fdb5-ad26-4c7a-a553-a20edea057d7"
 
 [ai]
 binding = "AI"
