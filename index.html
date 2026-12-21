@@ -1,190 +1,171 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>廔管全期居家照護網</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>廔管居家照護網</title>
 <style>
   body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px;background:#f8fafc;color:#1e293b}
-  .nav-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-  .tab-btn{padding:12px;border:2px solid #0284c7;border-radius:10px;background:#fff;color:#0284c7;font-size:16px;font-weight:bold;cursor:pointer;margin:0}
-  .tab-btn.active{background:#0284c7;color:#fff}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tab{padding:12px;border:2px solid #0284c7;border-radius:10px;background:#fff;color:#0284c7;font-size:16px;font-weight:bold;cursor:pointer}
+  .tab.active{background:#0284c7;color:#fff}
   .card{background:#fff;padding:16px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 6px #0001}
   button{padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:16px;cursor:pointer;margin:4px 2px}
-  .btn-tw{background:#059669}
+  .tw{background:#059669}
   .opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#0f172a;margin:8px 0;font-size:17px;line-height:1.5}
   .exp{padding:14px;border-radius:8px;margin-top:10px;display:none;line-height:1.6}
-  .exp-ok{background:#ecfdf5;border-left:5px solid #10b981;color:#065f46}
-  .exp-no{background:#fffbeb;border-left:5px solid #f59e0b;color:#92400e}
+  .ok{background:#ecfdf5;border-left:5px solid #10b981;color:#065f46}
+  .no{background:#fffbeb;border-left:5px solid #f59e0b;color:#92400e}
   img{width:100%;border-radius:8px;margin:8px 0}
-  /* 入門篇雙圖與選型樣式 */
-  .sub-title{font-weight:bold;color:#0369a1;margin:14px 0 6px;padding-left:8px;border-left:4px solid #0284c7}
-  .avg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .avg-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center;font-size:14px}
-  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  .type-btn{background:#f8fafc;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;font-weight:bold;font-size:15px}
-  .type-btn img{width:85px;height:85px;object-fit:contain;margin:0 0 6px;background:#fff}
-  .type-btn.selected{border-color:#059669;background:#ecfdf5;color:#065f46}
-  .type-tip{margin-top:12px;padding:12px;border-radius:8px;background:#eff6ff;color:#1e40af;font-weight:bold;display:none;line-height:1.5}
-  .next-btn{width:100%;padding:14px;background:#0f766e;font-size:18px;font-weight:bold;margin-top:4px}
+  .sec-title{font-weight:bold;color:#0369a1;margin:14px 0 8px;padding-left:8px;border-left:4px solid #0284c7}
+  .legend{display:flex;gap:12px;font-size:13px;background:#f1f5f9;padding:6px 10px;border-radius:6px;margin-bottom:10px;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center;font-size:14px}
+  .pick{background:#f8fafc;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;font-weight:bold;font-size:14px;margin:0}
+  .pick.selected{border-color:#059669;background:#ecfdf5;color:#065f46}
+  .tip{margin-top:12px;padding:12px;border-radius:8px;background:#eff6ff;color:#1e40af;font-weight:bold;display:none;line-height:1.5}
+  .next{width:100%;padding:14px;background:#0f766e;font-size:18px;font-weight:bold}
   footer{font-size:13px;color:#64748b;text-align:center;margin-top:24px}
 </style></head>
-<body>
-<h2>🏥 廔管全期居家照護網</h2>
+<body><h2>🏥 廔管居家照護網</h2>
 
-<!-- 階段切換導覽列 -->
-<div class="nav-tabs">
-  <button id="tab-0" class="tab-btn active" onclick="switchStage(0)">📘 入門篇：認識廔管</button>
-  <button id="tab-1" class="tab-btn" onclick="switchStage(1)">🩹 第 1 階段：術後保護</button>
+<div class="nav">
+  <button id="t0" class="tab active" onclick="go(0)">📘 入門篇：認識廔管</button>
+  <button id="t1" class="tab" onclick="go(1)">🩹 第 1 階段：術後保護</button>
 </div>
 
-<!-- ==================== 入門篇（第 0 階段） ==================== -->
-<div id="view-stage-0">
+<!-- 入門篇 -->
+<div id="v0">
   <div class="card">
-    <h3>📘 入門篇：認識洗腎生命線（AVF vs. AVG）</h3>
-    <p id="intro0-txt" style="line-height:1.6">動靜脈廔管主要分為兩種。第一種是「自體動靜脈廔管（AVF）」，將自己的動脈和靜脈直接接在一起，最耐用，但需等約 1 到 3 個月成熟。第二種是「人工血管（AVG）」，植入一段人工軟管連接動靜脈，依血管條件會做成「直型」或「U 字型」兩種形狀，最快約 2 到 4 週就能使用。</p>
-    <button onclick="say('zh','intro0-txt','')">🔊 國語</button>
-    <button class="btn-tw" onclick="say('tw','intro0-txt','audio/s0_intro.mp3')">🗣️ 台語</button>
+    <h3>📘 入門篇：認識洗腎生命線</h3>
+    <p id="txt0" style="line-height:1.6">洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。</p>
+    <button onclick="say('zh','txt0','')">🔊 國語</button>
+    <button class="tw" onclick="say('tw','txt0','audio/s0_intro.mp3')">🗣️ 台語</button>
 
-    <div class="sub-title">1. 自體動靜脈廔管（AVF）</div>
-    <div class="avg-box">
-      <img src="images/stage0_avf.png" alt="自體動靜脈廔管示意圖" style="max-height:200px;object-fit:contain" onerror="this.style.display='none'">
-      <div><b>天然血管直接縫合</b><br><span style="color:#64748b">壽命最長，約需 1～3 個月變粗成熟</span></div>
+    <div class="legend">
+      <span>🔴 動脈</span><span>🔵 靜脈</span><span>⚪ 人工軟管</span><span>┅ 手肘關節</span>
     </div>
 
-    <div class="sub-title">2. 人工血管（AVG）－ 分為直型與 U 型</div>
-    <div class="avg-grid">
-      <div class="avg-box">
-        <img src="images/stage0_avg_straight.png" alt="直型人工血管示意圖" onerror="this.style.display='none'">
-        <div><b>① 人工血管（直型）</b><br><span style="color:#64748b">直線連接，約 2～4 週可用</span></div>
-      </div>
-      <div class="avg-box">
-        <img src="images/stage0_avg_u.png" alt="U型人工血管示意圖" onerror="this.style.display='none'">
-        <div><b>② 人工血管（U 字型）</b><br><span style="color:#64748b">U 型迴圈，轉彎處避開打針</span></div>
-      </div>
+    <div class="sec-title">1. 自體廔管（AVF）－ 自己的動靜脈直接相接</div>
+    <div class="grid2">
+      <div class="box"><div class="slot" data-k="AVF_F" data-f="images/stage0_avf_forearm.png"></div><b>前臂自體廔管</b><br><small>靠近手腕處相接</small></div>
+      <div class="box"><div class="slot" data-k="AVF_U" data-f="images/stage0_avf_upper.png"></div><b>上臂自體廔管</b><br><small>靠近手肘上方相接</small></div>
+    </div>
+
+    <div class="sec-title">2. 人工血管（AVG）－ 植入人工軟管橋接</div>
+    <div class="grid2">
+      <div class="box"><div class="slot" data-k="AVG_FS" data-f="images/stage0_avg_forearm_straight.png"></div><b>前臂人工－直型</b><br><small>前臂直線連接</small></div>
+      <div class="box"><div class="slot" data-k="AVG_FU" data-f="images/stage0_avg_forearm_u.png"></div><b>前臂人工－U 型</b><br><small>前臂繞 U 字彎</small></div>
+      <div class="box"><div class="slot" data-k="AVG_US" data-f="images/stage0_avg_upper_straight.png"></div><b>上臂人工－直型</b><br><small>上臂直線連接</small></div>
+      <div class="box"><div class="slot" data-k="AVG_UU" data-f="images/stage0_avg_upper_u.png"></div><b>上臂人工－U 型</b><br><small>上臂繞 U 字彎</small></div>
     </div>
   </div>
 
-  <!-- 看圖選型卡 -->
   <div class="card">
-    <h3>👆 看圖選一選：我是哪一種廔管？</h3>
-    <p style="font-size:15px;color:#475569;margin-top:0">點選最像您手術手臂的圖案，系統會自動記住並提供專屬提醒：</p>
-    <div class="type-grid">
-      <button class="type-btn" data-type="AVF" onclick="pickType('AVF', this)">
-        <img src="images/stage0_avf.png" alt="自體AVF" onerror="this.style.display='none'">
-        <span>自體廔管 (AVF)</span>
-      </button>
-      <button class="type-btn" data-type="AVG_STRAIGHT" onclick="pickType('AVG_STRAIGHT', this)">
-        <img src="images/stage0_avg_straight.png" alt="直型AVG" onerror="this.style.display='none'">
-        <span>人工血管 (直型)</span>
-      </button>
-      <button class="type-btn" data-type="AVG_U" onclick="pickType('AVG_U', this)">
-        <img src="images/stage0_avg_u.png" alt="U型AVG" onerror="this.style.display='none'">
-        <span>人工血管 (U 型)</span>
-      </button>
-      <button class="type-btn" data-type="UNKNOWN" onclick="pickType('UNKNOWN', this)">
-        <div style="height:85px;display:flex;align-items:center;font-size:40px">❓</div>
-        <span>我還不確定</span>
-      </button>
-    </div>
-    <div id="type-tip" class="type-tip"></div>
+    <h3>👆 看圖點選：我的廔管在哪裡？</h3>
+    <div class="grid2" id="picker"></div>
+    <div id="tip0" class="tip"></div>
   </div>
 
-  <!-- 入門篇隨堂小測驗 -->
   <div class="card">
-    <h3>📝 入門篇隨堂小測驗</h3>
-    <div id="quiz-area-0"></div>
+    <h3>📝 入門隨堂測驗</h3>
+    <div id="q0"></div>
   </div>
-
-  <button class="next-btn" onclick="switchStage(1)">👉 認識完了！前往「第 1 階段：術後保護期」</button>
+  <button class="next" onclick="go(1)">👉 前往「第 1 階段：術後保護」</button>
 </div>
 
-<!-- ==================== 第 1 階段：術後未拆線保護期（保留原資料） ==================== -->
-<div id="view-stage-1" style="display:none">
-  <div id="s1-personal-note" class="type-tip" style="margin-top:0;margin-bottom:16px"></div>
+<!-- 第 1 階段 -->
+<div id="v1" style="display:none">
+  <div id="tip1" class="tip" style="margin:0 0 16px"></div>
   <div class="card">
-    <h3>第 1 階段：術後未拆線保護期</h3>
-    <img src="images/stage1.png" alt="術後保護示意圖" onerror="this.style.display='none'">
-    <p id="intro-txt">手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。</p>
-    <button onclick="say('zh','intro-txt','')">🔊 國語</button>
-    <button class="btn-tw" onclick="say('tw','intro-txt','audio/s1_intro.mp3')">🗣️ 台語</button>
+    <h3>第 1 階段：術後保護期</h3>
+    <img src="images/stage1.png" alt="術後保護圖" onerror="this.style.display='none'">
+    <p id="txt1">術後兩週未拆線前，請保持紗布乾燥，休息時用枕頭將手術手臂墊高於心臟以利消腫。</p>
+    <button onclick="say('zh','txt1','')">🔊 國語</button>
+    <button class="tw" onclick="say('tw','txt1','audio/s1_intro.mp3')">🗣️ 台語</button>
   </div>
   <div class="card">
-    <h3>📝 第 1 階段隨堂小測驗</h3>
-    <div id="quiz-area-1"></div>
+    <h3>📝 第 1 階段測驗</h3>
+    <div id="q1"></div>
   </div>
 </div>
 
-<footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
+<footer>⚠️ 本網頁僅供居家衛教參考，若傷口異常請立即聯繫洗腎室或就醫。</footer>
 
 <script>
-const API_BASE = "https://workers.dev", pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+const API = "https://workers.dev", pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+
+// 內建手臂血管解剖 SVG 產生器
+function armSVG(k, h = 150) {
+  const base = `<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>
+    <line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>
+    <text x="102" y="99" font-size="10" fill="#64748b">手肘</text>
+    <path d="M68,12 L68,175" stroke="#ef4444" stroke-width="3.5" fill="none"/>
+    <path d="M82,12 L82,175" stroke="#3b82f6" stroke-width="3.5" fill="none"/>`;
+  const map = {
+    AVF_F: `<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>`,
+    AVF_U: `<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>`,
+    AVG_FS: `<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>`,
+    AVG_FU: `<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>`,
+    AVG_US: `<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>`,
+    AVG_UU: `<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>`
+  };
+  return `<svg viewBox="0 0 130 205" style="height:${h}px;width:auto;display:block;margin:auto">${base}${map[k]||""}</svg>`;
+}
+
+// 優先載入外部圖片，若尚未上傳則自動顯示解剖 SVG
+function mountDiagram(el, k, file, h) {
+  const img = new Image();
+  img.src = file;
+  img.style.maxHeight = h + "px";
+  img.style.objectFit = "contain";
+  img.onload = () => el.appendChild(img);
+  img.onerror = () => { el.innerHTML = armSVG(k, h); };
+}
+
+document.querySelectorAll(".slot").forEach(el => mountDiagram(el, el.dataset.k, el.dataset.f, 155));
+
+const types = [
+  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
+  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
+  { k: "AVG_FS", name: "前臂人工－直型", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。" },
+  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。" },
+  { k: "AVG_US", name: "上臂人工－直型", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。" },
+  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
+  { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
+];
+
+const picker = document.getElementById("picker");
+types.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "pick"; b.dataset.k = t.k;
+  const box = document.createElement("div");
+  if (t.f) mountDiagram(box, t.k, t.f, 95);
+  else box.innerHTML = `<div style="height:95px;display:flex;align-items:center;font-size:38px">❓</div>`;
+  const sp = document.createElement("span"); sp.innerText = t.name;
+  b.append(box, sp);
+  b.onclick = () => selectType(t.k, false);
+  picker.appendChild(b);
+});
+
+function selectType(k, init) {
+  document.querySelectorAll(".pick").forEach(b => b.classList.toggle("selected", b.dataset.k === k));
+  localStorage.setItem(`shunt_${pid}`, k);
+  const info = types.find(x => x.k === k);
+  if (info) ["tip0", "tip1"].forEach(id => { const e = document.getElementById(id); e.innerText = info.tip; e.style.display = "block"; });
+  if (!init) fetch(`${API}/api/log`, { method: "POST", body: JSON.stringify({ patient_id: pid, stage: 0, log_type: "select_type", shunt_type: k }) }).catch(()=>{});
+}
 
 const quizzes = {
   0: [
-    { q: "如果醫師用一段「人造軟管」做成直型或 U 型來連接動靜脈，這種廔管叫做什麼？", opts: ["自體動靜脈廔管（AVF）", "人工血管廔管（AVG）", "臨時雙腔導管"], ans: 1,
-      praise: "太棒了！您答對囉！用人造軟管接起來做成直型或 U 型的，就是「人工血管（AVG）」！",
-      explain: "沒關係，差一點點！正確答案是第 2 個：人工血管廔管（AVG）。如果是用自己原本的血管直接接起來，才叫做自體廔管（AVF）喔！",
+    { q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？", opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"], ans: 1,
+      praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
+      explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
       mp3Q: "audio/s0_q1.mp3", mp3Ok: "audio/s0_ok1.mp3", mp3No: "audio/s0_no1.mp3" },
-    { q: "關於「自體廔管」與「人工血管」開完刀後的照顧，下列哪一個觀念正確？", opts: ["只要傷口不痛隔天就能洗腎", "自體廔管需等1～3個月成熟，人工血管約2～4週可用", "裝人工血管永遠不會阻塞"], ans: 1,
-      praise: "答對了，非常厲害！自體廔管需要時間讓血管長大成熟，人工血管雖然較快能用，但兩種每天都要摸摸看有沒有震動感喔！",
-      explain: "沒關係，我們一起記起來！正確答案是第 2 個：自體廔管需等 1 到 3 個月變粗成熟，人工血管較快（約 2 到 4 週）可使用，但平時更要小心預防阻塞喔！",
+    { q: "關於 U 型人工血管的照護，哪一個觀念正確？", opts: ["轉彎處最明顯應該打那裡", "U 型轉彎處不可打針", "不用每天摸震動感"], ans: 1,
+      praise: "非常正確！U 型人工血管底部的轉彎處不可打針，摸震動也要摸兩側直線段喔！",
+      explain: "正確答案是第 2 個：U 型轉彎處不可打針，以免造成血管受損或阻塞。",
       mp3Q: "audio/s0_q2.mp3", mp3Ok: "audio/s0_ok2.mp3", mp3No: "audio/s0_no2.mp3" }
   ],
   1: [
-    { q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？", opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"], ans: 1,
-      praise: "太棒了！您答對囉！觀念非常正確！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
-      explain: "沒關係，差一點點！正確答案是第 2 個：立即無菌換藥並保持乾燥。因為潮濕的紗布容易滋生細菌引發傷口發炎，用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
-      mp3Q: "audio/s1_q1.mp3", mp3Ok: "audio/s1_ok1.mp3", mp3No: "audio/s1_no1.mp3" },
-    { q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？", opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"], ans: 0,
-      praise: "答對了，非常厲害！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流，讓手部消腫得更快！",
-      explain: "沒關係，我們一起記起來！正確答案是第 1 個：休息時用枕頭墊高於心臟。剛開完刀還沒拆線前，千萬不可以熱敷或提重物運動，否則傷口容易裂開流血喔！",
-      mp3Q: "audio/s1_q2.mp3", mp3Ok: "audio/s1_ok2.mp3", mp3No: "audio/s1_no2.mp3" }
-  ]
-};
+    { q: "術後未拆線前，若洗澡弄濕傷口紗布該怎麼辦？", opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"], ans: 1,
+      praise: "答對了！潮濕紗布易滋生細菌，弄濕立即無菌換藥並保持乾燥最安全。",
+      explain: "正確答案是第 2 個：立即無菌換藥並保持乾燥，避免細菌留在傷口引發感染。",
 
-let au = null, lastLang = "zh";
-const state = { 0: { score: 0, done: 0 }, 1: { score: 0, done: 0 } };
-
-function switchStage(st) {
-  document.getElementById("view-stage-0").style.display = st === 0 ? "block" : "none";
-  document.getElementById("view-stage-1").style.display = st === 1 ? "block" : "none";
-  document.getElementById("tab-0").classList.toggle("active", st === 0);
-  document.getElementById("tab-1").classList.toggle("active", st === 1);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function say(lang, idOrTxt, mp3) {
-  lastLang = lang; speechSynthesis.cancel(); if (au) au.pause();
-  const txt = document.getElementById(idOrTxt)?.innerText || idOrTxt;
-  if (lang === "tw" && mp3) { au = new Audio(mp3); au.onerror = () => tts(txt, 0.85); au.play().catch(() => tts(txt, 0.85)); return; }
-  tts(txt, 1);
-}
-function tts(t, r) { const u = new SpeechSynthesisUtterance(t); u.lang = "zh-TW"; u.rate = r; speechSynthesis.speak(u); }
-
-const typeMessages = {
-  AVF: "✅ 已記錄【自體動靜脈廔管 AVF】：天然血管最耐用！未拆線前請先好好保護傷口，等醫師評估拆線後再開始做握球運動。",
-  AVG_STRAIGHT: "✅ 已記錄【人工血管（直型）】：約 2～4 週可使用。平時請保持傷口乾燥，每天輕摸直線軟管確認有震動感。",
-  AVG_U: "✅ 已記錄【人工血管（U 型）】：請特別記住，U 型最底部的轉彎處不可打針！摸震動時要摸兩側的直線段喔！",
-  UNKNOWN: "✅ 已記錄【尚未確定類型】：沒關係！下次回診或洗腎時，可以拿手機畫面請護理師幫您點選確認。"
-};
-
-function pickType(code, btn, isInit = false) {
-  document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("selected"));
-  btn.classList.add("selected");
-  localStorage.setItem(`shunt_${pid}`, code);
-  const msg = typeMessages[code];
-  ["type-tip", "s1-personal-note"].forEach(id => {
-    const el = document.getElementById(id);
-    el.innerText = msg; el.style.display = "block";
-  });
-  if (!isInit) {
-    fetch(`${API_BASE}/api/log`, { method: "POST", body: JSON.stringify({ patient_id: pid, stage: 0, log_type: "select_type", shunt_type: code }) }).catch(()=>{});
-  }
-}
-
-function readQ(st, i) { const x = quizzes[st][i]; return `第${i+1}題，${x.q}。選項1，${x.opts[0]}；選項2，${x.opts[1]}；選項3，${x.opts[2]}。請點選您的答案。`; }
-
-function renderQuiz(st) {
-  document.getElementById(`quiz-area-${st}`).innerHTML = quizzes[st].map((x, i) => `
-    <div>
-      <p><b>${i+1}. ${x.q}</b></p>
-      <button onclick="say('zh',readQ(${st},${i}),'')">🔊 國語讀題</button>
-      <button class="btn-tw" onclick="say('tw',readQ(${st},${i}),'${x.mp3Q}')">🗣️ 台語讀題</button>
 
 
