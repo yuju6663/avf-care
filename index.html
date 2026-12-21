@@ -88,10 +88,9 @@
 <footer>⚠️ 本網頁僅供居家衛教參考，若傷口異常請立即聯繫洗腎室或就醫。</footer>
 
 <script>
-const API = "https://workers.dev", pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+const API = location.origin;
+const pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
 
-
-// 內建手臂血管解剖 SVG 產生器
 function armSVG(k, h = 150) {
   const base = `<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>
     <line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>
@@ -109,7 +108,6 @@ function armSVG(k, h = 150) {
   return `<svg viewBox="0 0 130 205" style="height:${h}px;width:auto;display:block;margin:auto">${base}${map[k]||""}</svg>`;
 }
 
-// 優先載入外部圖片，若尚未上傳則自動顯示解剖 SVG
 function mountDiagram(el, k, file, h) {
   const img = new Image();
   img.src = file;
