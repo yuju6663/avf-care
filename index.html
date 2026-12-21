@@ -103,31 +103,29 @@
     const pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
     let au = null, lastLang = "zh";
 
-    // 分頁切換
     function go(stage) {
       [0, 1].forEach(i => {
-        document.getElementById(`v${i}`).style.display = i === stage ? "block" : "none";
-        document.getElementById(`t${i}`).classList.toggle("active", i === stage);
+        document.getElementById("v" + i).style.display = i === stage ? "block" : "none";
+        document.getElementById("t" + i).classList.toggle("active", i === stage);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // SVG 血管示意圖產生器
     function armSVG(k, h = 150) {
-      const base = `<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>
-        <line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>
-        <text x="102" y="99" font-size="10" fill="#64748b">手肘</text>
-        <path d="M68,12 L68,175" stroke="#ef4444" stroke-width="3.5" fill="none"/>
-        <path d="M82,12 L82,175" stroke="#3b82f6" stroke-width="3.5" fill="none"/>`;
+      const base = '<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+        '<line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>' +
+        '<text x="102" y="99" font-size="10" fill="#64748b">手肘</text>' +
+        '<path d="M68,12 L68,175" stroke="#ef4444" stroke-width="3.5" fill="none"/>' +
+        '<path d="M82,12 L82,175" stroke="#3b82f6" stroke-width="3.5" fill="none"/>';
       const map = {
-        AVF_F: `<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>`,
-        AVF_U: `<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>`,
-        AVG_FS: `<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>`,
-        AVG_FU: `<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>`,
-        AVG_US: `<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>`,
-        AVG_UU: `<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>`
+        AVF_F: '<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>',
+        AVF_U: '<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>',
+        AVG_FS: '<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+        AVG_FU: '<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>',
+        AVG_US: '<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+        AVG_UU: '<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>'
       };
-      return `<svg viewBox="0 0 130 205" style="height:${h}px;width:auto;display:block;margin:auto">${base}${map[k] || ""}</svg>`;
+      return '<svg viewBox="0 0 130 205" style="height:' + h + 'px;width:auto;display:block;margin:auto">' + base + (map[k] || "") + '</svg>';
     }
 
     function mountDiagram(el, k, file, h) {
@@ -135,13 +133,14 @@
       img.src = file;
       img.style.maxHeight = h + "px";
       img.style.objectFit = "contain";
-      img.onload = () => el.appendChild(img);
-      img.onerror = () => { el.innerHTML = armSVG(k, h); };
+      img.onload = function() { el.appendChild(img); };
+      img.onerror = function() { el.innerHTML = armSVG(k, h); };
     }
 
-    document.querySelectorAll(".slot").forEach(el => mountDiagram(el, el.dataset.k, el.dataset.f, 155));
+    document.querySelectorAll(".slot").forEach(function(el) {
+      mountDiagram(el, el.dataset.k, el.dataset.f, 155);
+    });
 
-    // 廔管類型選擇器
     const types = [
       { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
       { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
@@ -153,20 +152,21 @@
     ];
 
     const picker = document.getElementById("picker");
-    types.forEach(t => {
+    types.forEach(function(t) {
       const b = document.createElement("button");
       b.className = "pick";
       b.dataset.k = t.k;
       const box = document.createElement("div");
       if (t.f) mountDiagram(box, t.k, t.f, 95);
-      else box.innerHTML = `<div style="height:95px;display:flex;align-items:center;font-size:38px">❓</div>`;
+      else box.innerHTML = '<div style="height:95px;display:flex;align-items:center;font-size:38px">❓</div>';
       const sp = document.createElement("span");
       sp.innerText = t.name;
       b.append(box, sp);
-      b.onclick = () => selectType(t.k, false);
+      b.onclick = function() { selectType(t.k, false); };
       picker.appendChild(b);
     });
 
     function selectType(k, init) {
-      document.querySelectorAll(".pick").forEach(b => b.classList.toggle("selected", b.dataset.k === k));
-      localStorage.setItem(`shunt_${pid}`, k);
+      document.querySelectorAll(".pick").forEach(function(b) {
+        b.classList.toggle("selected", b.dataset.k === k);
+      });
