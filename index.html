@@ -1,32 +1,35 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>廔管全期居家照護網</title>
-<style>body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px;background:#f8fafc;color:#1e293b}.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 6px #0001}button{padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:16px;cursor:pointer;margin:4px 2px}.btn-tw{background:#059669}.opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#0f172a;margin:8px 0;font-size:17px;line-height:1.5}.exp{padding:14px;border-radius:8px;margin-top:10px;display:none;line-height:1.6}.exp-ok{background:#ecfdf5;border-left:5px solid #10b981;color:#065f46}.exp-no{background:#fffbeb;border-left:5px solid #f59e0b;color:#92400e}img{width:100%;border-radius:8px;margin:8px 0}footer{font-size:13px;color:#64748b;text-align:center;margin-top:24px}</style></head>
-<body><h2>🏥 廔管全期居家照護網</h2>
-   <style>
-    body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px;background:#f8fafc;color:#1e293b}
-    .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-    .tab{padding:12px;border:2px solid #0284c7;border-radius:10px;background:#fff;color:#0284c7;font-size:16px;font-weight:bold;cursor:pointer}
-    .tab.active{background:#0284c7;color:#fff}
-    .card{background:#fff;padding:16px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 6px #0001}
-    button{padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:16px;cursor:pointer;margin:4px 2px}
-    .tw{background:#059669}
-    .opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#0f172a;margin:8px 0;font-size:17px;line-height:1.5}
-    .exp{padding:14px;border-radius:8px;margin-top:10px;display:none;line-height:1.6}
-    .ok{background:#ecfdf5;border-left:5px solid #10b981;color:#065f46}
-    .no{background:#fffbeb;border-left:5px solid #f59e0b;color:#92400e}
-    img{width:100%;border-radius:8px;margin:8px 0}
-    .sec-title{font-weight:bold;color:#0369a1;margin:14px 0 8px;padding-left:8px;border-left:4px solid #0284c7}
-    .legend{display:flex;gap:12px;font-size:13px;background:#f1f5f9;padding:6px 10px;border-radius:6px;margin-bottom:10px;flex-wrap:wrap}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center;font-size:14px}
-    .pick{background:#f8fafc;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;font-weight:bold;font-size:14px;margin:0}
-    .pick.selected{border-color:#059669;background:#ecfdf5;color:#065f46}
-    .tip{margin-top:12px;padding:12px;border-radius:8px;background:#eff6ff;color:#1e40af;font-weight:bold;display:none;line-height:1.5}
-    .next{width:100%;padding:14px;background:#0f766e;font-size:18px;font-weight:bold}
-    footer{font-size:13px;color:#64748b;text-align:center;margin-top:24px}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>廔管全期居家照護網</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 16px; background: #f8fafc; color: #1e293b; }
+    .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 12px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .tab.active { background: #0284c7; color: #fff; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px #0001; }
+    button { padding: 10px 14px; border: none; border-radius: 8px; background: #0284c7; color: #fff; font-size: 16px; cursor: pointer; margin: 4px 2px; }
+    .tw { background: #059669; }
+    .opt { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a; margin: 8px 0; font-size: 17px; line-height: 1.5; }
+    .exp { padding: 14px; border-radius: 8px; margin-top: 10px; display: none; line-height: 1.6; }
+    .ok { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
+    .no { background: #fffbeb; border-left: 5px solid #f59e0b; color: #92400e; }
+    img { width: 100%; border-radius: 8px; margin: 8px 0; }
+    .sec-title { font-weight: bold; color: #0369a1; margin: 14px 0 8px; padding-left: 8px; border-left: 4px solid #0284c7; }
+    .legend { display: flex; gap: 12px; font-size: 13px; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; margin: 10px 0; flex-wrap: wrap; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; font-size: 14px; }
+    .pick { background: #f8fafc; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; font-weight: bold; font-size: 14px; margin: 0; }
+    .pick.selected { border-color: #059669; background: #ecfdf5; color: #065f46; }
+    .tip { margin-top: 12px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; }
+    .next { width: 100%; padding: 14px; background: #0f766e; font-size: 18px; font-weight: bold; }
+    footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.5; }
   </style>
 </head>
 <body>
-  <h2>🏥 廔管居家照護網</h2>
+  <h2>🏥 廔管全期居家照護網</h2>
 
   <div class="nav">
     <button id="t0" class="tab active" onclick="go(0)">📘 入門篇：認識廔管</button>
@@ -70,6 +73,7 @@
       <h3>📝 入門隨堂測驗</h3>
       <div id="q0"></div>
     </div>
+
     <button class="next" onclick="go(1)">👉 前往「第 1 階段：術後保護」</button>
   </div>
 
@@ -77,24 +81,38 @@
   <div id="v1" style="display:none">
     <div id="tip1" class="tip" style="margin:0 0 16px"></div>
     <div class="card">
-      <h3>第 1 階段：術後保護期</h3>
-      <img src="images/stage1.png" alt="術後保護圖" onerror="this.style.display='none'">
-      <p id="txt1">術後兩週未拆線前，請保持紗布乾燥，休息時用枕頭將手術手臂墊高於心臟以利消腫。</p>
+      <h3>第 1 階段：術後未拆線保護期</h3>
+      <img src="images/stage1.png" alt="術後保護示意圖" onerror="this.style.display='none'">
+      <p id="txt1" style="line-height:1.6">手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。</p>
       <button onclick="say('zh','txt1','')">🔊 國語</button>
       <button class="tw" onclick="say('tw','txt1','audio/s1_intro.mp3')">🗣️ 台語</button>
     </div>
+
     <div class="card">
       <h3>📝 第 1 階段測驗</h3>
       <div id="q1"></div>
     </div>
+
+    <button class="next" style="background:#475569" onclick="go(0)">👈 返回「入門篇：認識廔管」</button>
   </div>
 
-  <footer>⚠️ 本網頁僅供居家衛教參考，若傷口異常請立即聯繫洗腎室或就醫。</footer>
+  <footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
 
   <script>
     const API = location.origin;
     const pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+    let au = null, lastLang = "zh";
 
+    // 分頁切換
+    function go(stage) {
+      [0, 1].forEach(i => {
+        document.getElementById(`v${i}`).style.display = i === stage ? "block" : "none";
+        document.getElementById(`t${i}`).classList.toggle("active", i === stage);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // SVG 血管示意圖產生器
     function armSVG(k, h = 150) {
       const base = `<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>
         <line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>
@@ -109,7 +127,7 @@
         AVG_US: `<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>`,
         AVG_UU: `<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>`
       };
-      return `<svg viewBox="0 0 130 205" style="height:${h}px;width:auto;display:block;margin:auto">${base}${map[k]||""}</svg>`;
+      return `<svg viewBox="0 0 130 205" style="height:${h}px;width:auto;display:block;margin:auto">${base}${map[k] || ""}</svg>`;
     }
 
     function mountDiagram(el, k, file, h) {
@@ -123,6 +141,7 @@
 
     document.querySelectorAll(".slot").forEach(el => mountDiagram(el, el.dataset.k, el.dataset.f, 155));
 
+    // 廔管類型選擇器
     const types = [
       { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
       { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
@@ -151,65 +170,3 @@
     function selectType(k, init) {
       document.querySelectorAll(".pick").forEach(b => b.classList.toggle("selected", b.dataset.k === k));
       localStorage.setItem(`shunt_${pid}`, k);
-      const info = types.find(x => x.k === k);
-      if (info) {
-        ["tip0", "tip1"].forEach(id => {
-          const e = document.getElementById(id);
-          e.innerText = info.tip;
-          e.style.display = "block";
-        });
-      }
-      if (!init) {
-        fetch(`${API}/api/log`, {
-          method: "POST",
-          body: JSON.stringify({ patient_id: pid, stage: 0, log_type: "select_type", shunt_type: k })
-        }).catch(() => {});
-      }
-    }
-
-    const quizzes = {
-      0: [
-        {
-          q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",
-          opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"],
-          ans: 1,
-          praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
-          explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
-          mp3Q: "audio/s0_q1.mp3", mp3Ok: "audio/s0_ok1.mp3", mp3No: "audio/s0_no1.mp3"
-<div class="card"><h3>第 1 階段：術後未拆線保護期</h3><img src="images/stage1.png" alt="術後保護示意圖" onerror="this.style.display='none'"><p id="intro-txt">手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。</p><button onclick="say('zh','intro-txt','')">🔊 國語</button><button class="btn-tw" onclick="say('tw','intro-txt','audio/s1_intro.mp3')">🗣️ 台語</button></div>
-<div class="card"><h3>📝 隨堂小測驗</h3><div id="quiz-area"></div></div>
-<footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
-<script>
-const API_BASE = "https://workers.dev", pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
-const quiz = [
-  { q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？", opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"], ans: 1,
-    praise: "太棒了！您答對囉！觀念非常正確！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
-    explain: "沒關係，差一點點！正確答案是第 2 個：立即無菌換藥並保持乾燥。因為潮濕的紗布容易滋生細菌引發傷口發炎，用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
-    mp3Q: "audio/s1_q1.mp3", mp3Ok: "audio/s1_ok1.mp3", mp3No: "audio/s1_no1.mp3" },
-  { q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？", opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"], ans: 0,
-    praise: "答對了，非常厲害！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流，讓手部消腫得更快！",
-    explain: "沒關係，我們一起記起來！正確答案是第 1 個：休息時用枕頭墊高於心臟。剛開完刀還沒拆線前，千萬不可以熱敷或提重物運動，否則傷口容易裂開流血喔！",
-    mp3Q: "audio/s1_q2.mp3", mp3Ok: "audio/s1_ok2.mp3", mp3No: "audio/s1_no2.mp3" }
-];
-let au = null, score = 0, done = 0, lastLang = "zh";
-function say(lang, idOrTxt, mp3) {
-  lastLang = lang; speechSynthesis.cancel(); if (au) au.pause();
-  const txt = document.getElementById(idOrTxt)?.innerText || idOrTxt;
-  if (lang === "tw" && mp3) { au = new Audio(mp3); au.onerror = () => tts(txt, 0.85); au.play().catch(() => tts(txt, 0.85)); return; }
-  tts(txt, 1);
-}
-function tts(t, r) { const u = new SpeechSynthesisUtterance(t); u.lang = "zh-TW"; u.rate = r; speechSynthesis.speak(u); }
-function readQ(i) { const x = quiz[i]; return `第${i+1}題，${x.q}。選項1，${x.opts[0]}；選項2，${x.opts[1]}；選項3，${x.opts[2]}。請點選您的答案。`; }
-document.getElementById("quiz-area").innerHTML = quiz.map((x, i) => `<div><p><b>${i+1}. ${x.q}</b></p><button onclick="say('zh',readQ(${i}),'')">🔊 國語讀題</button><button class="btn-tw" onclick="say('tw',readQ(${i}),'${x.mp3Q}')">🗣️ 台語讀題</button>${x.opts.map((o, j) => `<button class="opt" onclick="ans(${i},${j},this)">${j+1}. ${o}</button>`).join("")}<div id="exp-${i}" class="exp"></div></div><hr>`).join("");
-function ans(qi, oi, btn) {
-  const box = document.getElementById(`exp-${qi}`); if (box.style.display === "block") return;
-  const x = quiz[qi], ok = oi === x.ans, msg = ok ? x.praise : x.explain, mp3 = ok ? x.mp3Ok : x.mp3No;
-  btn.style.background = ok ? "#bbf7d0" : "#fecaca"; box.className = `exp ${ok ? "exp-ok" : "exp-no"}`; box.style.display = "block";
-  box.innerHTML = `<p>${ok ? "🎉" : "💡"} ${msg}</p><button onclick="say('zh',quiz[${qi}].${ok?'praise':'explain'},'')">🔊 國語重聽</button><button class="btn-tw" onclick="say('tw',quiz[${qi}].${ok?'praise':'explain'},'${mp3}')">🗣️ 台語重聽</button>`;
-  say(lastLang, msg, mp3);
-  if (ok) score++; if (++done === quiz.length) fetch(`${API_BASE}/api/log`, { method: "POST", body: JSON.stringify({ patient_id: pid, stage: 1, log_type: "quiz", quiz_score: `${Math.round(score/quiz.length*100)}%` }) });
-}
-</script></body></html>
-
-
- 
