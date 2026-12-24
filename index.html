@@ -27,6 +27,12 @@
     .tip { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; border-left: 5px solid #0284c7; }
     .next { width: 100%; padding: 14px; background: #0f766e; font-size: 18px; font-weight: bold; margin-top: 8px; }
     footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.6; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+    .anim-pulse { animation: pulseRing 1.4s infinite ease-in-out; transform-origin: center; }
   </style>
 </head>
 <body>
@@ -306,7 +312,7 @@ function analyzeWound() {
 }
 
 // ==========================================
-// 💪 第 2 階段：跟著畫面一起做運動（互動節拍教練）
+// 💪 第 2 階段：跟著畫面一起做運動（互動節拍教練 + 動態SVG示範）
 // ==========================================
 var STAGE2_PLANS = [
   {
@@ -345,6 +351,114 @@ var STAGE2_PLANS = [
 
 var exTimer = null;
 var exState = { running: false, phase: "idle", secLeft: 0, rep: 0 };
+
+function exerciseSVG(k, phase) {
+  var isHold = (phase === "hold");
+  var isRest = (phase === "rest");
+  var pulse = isHold ? ' class="anim-pulse"' : '';
+
+  if (k === "AVF_F") {
+    var ballR = isHold ? 15 : 22;
+    var ballColor = isHold ? "#ef4444" : "#38bdf8";
+    var stateLabel = isHold ? "用力握緊軟球（前臂發力）" : (isRest ? "完全放鬆・手腕上下活動" : "準備握軟球（點擊下方開始）");
+    var fingers = isHold
+      ? '<rect x="115" y="64" width="32" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="76" width="34" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="88" width="32" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="100" width="28" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>'
+      : '<path d="M122,62 L156,46 M125,74 L164,66 M125,86 L164,86 M122,98 L156,108" stroke="#fde6d8" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M122,62 L156,46 M125,74 L164,66 M125,86 L164,86 M122,98 L156,108" stroke="#d6b49c" stroke-width="1.5" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="20" y="66" width="95" height="28" rx="14" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+      '<path d="M26,75 L108,75" stroke="#3b82f6" stroke-width="4" stroke-dasharray="6,3"/>' +
+      '<circle cx="132" cy="80" r="' + ballR + '" fill="' + ballColor + '"' + pulse + '/>' +
+      fingers +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">' + stateLabel + '</text>' +
+    '</svg>';
+  }
+
+  if (k === "AVF_U") {
+    var forearm = isHold
+      ? '<line x1="115" y1="95" x2="152" y2="42" stroke="#fde6d8" stroke-width="20" stroke-linecap="round"/>' +
+        '<line x1="115" y1="95" x2="152" y2="42" stroke="#d6b49c" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="155" cy="38" r="11" fill="#ef4444"' + pulse + '/>' +
+        '<path d="M135,62 Q155,62 155,78" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>'
+      : '<line x1="115" y1="95" x2="188" y2="95" stroke="#fde6d8" stroke-width="20" stroke-linecap="round"/>' +
+        '<line x1="115" y1="95" x2="188" y2="95" stroke="#d6b49c" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="195" cy="95" r="13" fill="#38bdf8"/>';
+    var stateLabelU = isHold ? "手肘彎舉＋上臂內收夾緊握球" : (isRest ? "手臂自然放下・完全放鬆" : "準備動作：空手二頭肌彎舉＋握球");
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="42" y="25" width="36" height="92" rx="12" fill="#e2e8f0"/>' +
+      '<text x="60" y="75" text-anchor="middle" font-size="12" fill="#475569">身體</text>' +
+      '<line x1="96" y1="32" x2="115" y2="95" stroke="#fde6d8" stroke-width="24" stroke-linecap="round"/>' +
+      '<line x1="100" y1="36" x2="113" y2="85" stroke="#3b82f6" stroke-width="4.5"/>' +
+      (isHold ? '<text x="85" y="65" font-size="16" fill="#dc2626" font-weight="bold">⬅</text>' : '') +
+      forearm +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">' + stateLabelU + '</text>' +
+    '</svg>';
+  }
+
+  if (k === "AVG_F") {
+    var wristRot = isRest ? ' transform="rotate(-18 115 80)"' : '';
+    var handFingers = isHold
+      ? '<line x1="128" y1="68" x2="168" y2="42" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="132" y1="76" x2="178" y2="64" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="132" y1="84" x2="180" y2="84" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="130" y1="92" x2="174" y2="104" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="122" y1="64" x2="146" y2="38" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<circle cx="152" cy="78" r="34" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"' + pulse + '/>'
+      : '<rect x="118" y="64" width="32" height="34" rx="12" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+        '<path d="M126,50 A26,26 0 1,1 126,110" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3"/>' +
+        '<text x="162" y="84" font-size="12" fill="#059669" font-weight="bold">↻ 畫圓</text>';
+    var stateLabelAF = isHold ? "五指自然張開伸展（不握硬球）" : (isRest ? "五指輕合・手腕溫和畫圓" : "準備動作：五指張合＋手腕畫圓");
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="24" y="66" width="90" height="28" rx="14" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+      '<path d="M32,80 L102,80" stroke="#64748b" stroke-width="6" stroke-dasharray="5,3"/>' +
+      '<g' + wristRot + '>' + handFingers + '</g>' +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2410c">' + stateLabelAF + '</text>' +
+    '</svg>';
+  }
+
+  // AVG_U: 上臂人工血管（手肘溫和屈伸 + 肩膀畫圓 + 五指張合）
+  var elbowArm = isHold
+    ? '<line x1="120" y1="95" x2="162" y2="52" stroke="#fde6d8" stroke-width="18" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="182" y2="36" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="188" y2="48" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="186" y2="62" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>'
+    : '<line x1="120" y1="95" x2="185" y2="95" stroke="#fde6d8" stroke-width="18" stroke-linecap="round"/>';
+  var shoulderRing = isRest
+    ? '<circle cx="96" cy="36" r="18" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="5,3"' + pulse + '/>' +
+      '<text x="64" y="22" font-size="11" fill="#059669" font-weight="bold">↻ 肩膀畫圓</text>'
+    : '<circle cx="96" cy="36" r="11" fill="#fdba74"/>';
+  var stateLabelAU = isHold ? "手肘溫和彎曲＋五指輕鬆張開" : (isRest ? "手肘伸直・肩膀向後畫圓放鬆" : "準備動作：手肘屈伸＋肩膀畫圓");
+  return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+    '<rect x="44" y="28" width="36" height="90" rx="12" fill="#e2e8f0"/>' +
+    '<line x1="96" y1="36" x2="120" y2="95" stroke="#fde6d8" stroke-width="22" stroke-linecap="round"/>' +
+    '<path d="M98,44 L114,84" stroke="#64748b" stroke-width="6" stroke-dasharray="5,3"/>' +
+    shoulderRing +
+    elbowArm +
+    '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2410c">' + stateLabelAU + '</text>' +
+  '</svg>';
+}
+
+function mountExerciseVisual(el, k, imgFile, phase) {
+  var img = new Image();
+  img.src = imgFile;
+  img.style.maxHeight = "180px";
+  img.style.width = "100%";
+  img.style.objectFit = "contain";
+  img.style.background = "#fff";
+  img.style.padding = "6px";
+  img.style.borderRadius = "8px";
+  img.style.marginBottom = "12px";
+  img.onload = function() {
+    el.innerHTML = "";
+    el.appendChild(img);
+  };
+  img.onerror = function() {
+    el.innerHTML = exerciseSVG(k, phase);
+  };
+}
 
 function stopExercise() {
   if (exTimer) { clearInterval(exTimer); exTimer = null; }
@@ -425,8 +539,8 @@ function buildStage2Extras() {
   html += '<div style="background:' + bgTint + ';border:2px solid ' + accent + ';border-radius:12px;padding:16px;text-align:center;">' +
     '<div style="font-weight:bold;font-size:17px;color:' + accent + ';margin-bottom:6px;">' + plan.badge + '｜' + plan.name + '</div>' +
     '<p style="font-size:15px;margin:0 0 12px;color:#334155;">' + plan.desc + '</p>' +
-    '<img src="' + plan.img + '" style="max-height:180px;object-fit:contain;background:#fff;padding:6px;margin-bottom:12px;" onerror="this.style.display=\'none\'">' +
-    '<div style="width:150px;height:150px;border-radius:50%;background:' + circleColor + ';color:#fff;margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.4s;transform:' + circleScale + ';box-shadow:0 4px 12px #0002;">' +
+    '<div id="ex-visual-box" data-k="' + plan.k + '" data-img="' + plan.img + '">' + exerciseSVG(plan.k, exState.phase) + '</div>' +
+    '<div style="width:145px;height:145px;border-radius:50%;background:' + circleColor + ';color:#fff;margin:8px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.4s;transform:' + circleScale + ';box-shadow:0 4px 12px #0002;">' +
       '<div style="font-size:15px;font-weight:bold;">' + (exState.running ? (exState.phase === "hold" ? "用力／維持" : "放鬆／活動") : "節拍引導") + '</div>' +
       '<div style="font-size:38px;font-weight:bold;line-height:1.1;">' + (exState.running ? exState.secLeft + "秒" : "GO") + '</div>' +
       '<div style="font-size:13px;">' + (exState.running ? "第 " + exState.rep + " / " + plan.targetReps + " 次" : "每回 10 次") + '</div>' +
@@ -546,6 +660,10 @@ function render() {
   document.querySelectorAll(".pick-slot").forEach(function(el) {
     mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 75);
   });
+  var exBox = document.getElementById("ex-visual-box");
+  if (exBox) {
+    mountExerciseVisual(exBox, exBox.getAttribute("data-k"), exBox.getAttribute("data-img"), exState.phase);
+  }
 }
 
 render();
