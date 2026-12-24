@@ -33,12 +33,6 @@
     .cam-wrap video, .cam-wrap canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .privacy-badge { font-size: 12px; color: #065f46; background: #d1fae5; padding: 6px 10px; border-radius: 6px; margin-bottom: 10px; display: inline-block; font-weight: bold; }
     footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.6; }
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.75; }
-      50% { transform: scale(1.08); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.75; }
-    }
-    .anim-pulse { animation: pulseRing 1.4s infinite ease-in-out; transform-origin: center; }
   </style>
 </head>
 <body>
@@ -54,7 +48,8 @@
 </footer>
 
 <script type="module">
-  import { FilesetResolver, HandLandmarker, PoseLandmarker } from "https://jsdelivr.net";
+  var CDN_BASE = "https://jsdelivr.net";
+  var MODEL_BASE = "https://googleapis.com";
 
   window.AI_VISION = {
     handLandmarker: null,
@@ -66,20 +61,19 @@
       if (this.ready || this.loading) return;
       this.loading = true;
       try {
-        const vision = await FilesetResolver.forVisionTasks(
-          "https://jsdelivr.net"
-        );
-        this.handLandmarker = await HandLandmarker.createFromOptions(vision, {
+        const mp = await import(CDN_BASE + "/vision_bundle.mjs");
+        const vision = await mp.FilesetResolver.forVisionTasks(CDN_BASE + "/wasm");
+        this.handLandmarker = await mp.HandLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: "https://googleapis.com",
+            modelAssetPath: MODEL_BASE + "/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
             delegate: "GPU"
           },
           runningMode: "VIDEO",
           numHands: 1
         });
-        this.poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+        this.poseLandmarker = await mp.PoseLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: "https://googleapis.com",
+            modelAssetPath: MODEL_BASE + "/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
             delegate: "GPU"
           },
           runningMode: "VIDEO",
@@ -186,24 +180,29 @@ var STAGES = [
 ];
 
 var TYPES = [
-  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
-  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
-  { k: "AVG_FS", name: "前臂人工－直型", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。" },
-  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。" },
-  { k: "AVG_US", name: "上臂人工－直型", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。" },
-  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
-  { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
+  { k: "AVF_F", name: "前臂自體 (AVF)", sub: "靠近手腕處相接", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
+  { k: "AVF_U", name: "上臂自體 (AVF)", sub: "靠近手肘上方相接", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
+  { k: "AVG_FS", name: "前臂人工－直型", sub: "前臂直線連接", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。" },
+  { k: "AVG_FU", name: "前臂人工－U 型", sub: "前臂繞 U 字彎", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。" },
+  { k: "AVG_US", name: "上臂人工－直型", sub: "上臂直線連接", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。" },
+  { k: "AVG_UU", name: "上臂人工－U 型", sub: "上臂繞 U 字彎", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
+  { k: "UNKNOWN", name: "我還不確定", sub: "", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
 ];
 
-// ==========================================
-// ⚙️ 【系統核心區】
-// ==========================================
-var API = location.origin;
-var pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
-var au = null;
-var lastLang = "zh";
-var state = { stageIdx: 0, selectedType: "", s2Key: "", scores: {}, done: {} };
-
-function playVoice(mp3Path, fallbackText, lang) {
-  lastLang = lang || "zh";
-  if (au) { au.pause(); au = null; }
+var STAGE2_PLANS = [
+  {
+    k: "AVF_F", badge: "🔵 自體廔管 (AVF)", name: "前臂自體（手腕處）",
+    img: "images/stage2_avf_forearm.png",
+    desc: "握軟球運動（握緊 5 秒、放鬆）＋ 手腕屈伸 ＋ 五指張開",
+    aiGuide: "請將手掌舉在鏡頭前，用力握拳（或握軟球）維持 5 秒，再完全張開五指！",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "✊ 用力握緊軟球！", restText: "🖐️ 慢慢放鬆，五指張開",
+    holdVoice: "用力握緊軟球，五、四、三、二、一", restVoice: "放鬆休息，五指張開"
+  },
+  {
+    k: "AVF_U", badge: "🔵 自體廔管 (AVF)", name: "上臂自體（手肘上方）",
+    img: "images/stage2_avf_upper.png",
+    desc: "空手手肘彎舉（二頭肌）＋ 上臂夾緊內收 ＋ 搭配握軟球",
+    aiGuide: "請退後半步讓上半身入鏡，將手肘彎曲（小於 105 度）同時握拳維持 5 秒，再放下伸直！",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "💪 手肘彎舉＋握緊軟球！", restText: "😮‍💨 手臂放下伸直放鬆",
