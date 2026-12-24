@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -7,12 +7,13 @@
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 16px; background: #f8fafc; color: #1e293b; }
     .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .tab { padding: 12px 8px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .tab { padding: 12px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 16px; font-weight: bold; cursor: pointer; }
     .tab.active { background: #0284c7; color: #fff; }
     .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px #0001; }
     button { padding: 10px 14px; border: none; border-radius: 8px; background: #0284c7; color: #fff; font-size: 16px; cursor: pointer; margin: 4px 2px; }
     .tw { background: #059669; }
-    .opt { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a; margin: 8px 0; font-size: 17px; line-height: 1.5; }
+    .opt { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a; margin: 8px 0; font-size: 17px; line-height: 1.5; border: 1px solid #e2e8f0; }
+    .opt:hover { background: #e2e8f0; }
     .exp { padding: 14px; border-radius: 8px; margin-top: 10px; display: none; line-height: 1.6; }
     .ok { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
     .no { background: #fffbeb; border-left: 5px solid #f59e0b; color: #92400e; }
@@ -23,173 +24,174 @@
     .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; font-size: 14px; }
     .pick { background: #f8fafc; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; font-weight: bold; font-size: 14px; margin: 0; width: 100%; }
     .pick.selected { border-color: #059669; background: #ecfdf5; color: #065f46; }
-    .sub-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: #f1f5f9; padding: 6px; border-radius: 10px; }
-    .sub-btn { padding: 10px 6px; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; color: #475569; font-weight: bold; font-size: 14px; margin: 0; }
-    .sub-btn.active { background: #0369a1; border-color: #0369a1; color: #fff; box-shadow: 0 2px 4px #0002; }
-    .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
-    .badge-avf { background: #dbeafe; color: #1e40af; }
-    .badge-avg { background: #fef3c7; color: #92400e; }
-    .ex-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
-    .ex-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #cbd5e1; line-height: 1.6; }
-    .ex-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .ex-tag { display: inline-block; background: #0284c7; color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 4px; margin-right: 6px; font-weight: bold; }
-    .tip { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; }
+    .tip { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; border-left: 5px solid #0284c7; }
     .next { width: 100%; padding: 14px; background: #0f766e; font-size: 18px; font-weight: bold; margin-top: 8px; }
     footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.5; }
   </style>
 </head>
 <body>
+
   <h2>🏥 廔管全期居家照護網</h2>
   <div id="nav" class="nav"></div>
   <div id="tip-banner" class="tip"></div>
   <div id="app"></div>
   <footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
 
-  <script>
-    // ==========================================
-    // 📌 【資料設定區】包含入門篇 + 第 1～3 階段
-    // ==========================================
-    var STAGES = [
+<script>
+// ==========================================
+// 📌 【資料設定區】未來新增階段，只需在這裡加物件
+// ==========================================
+var STAGES = [
+  {
+    id: 0,
+    tab: "📘 入門篇：認識廔管",
+    title: "📘 入門篇：認識洗腎生命線",
+    text: "洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",
+    mp3: "audio/s0_intro.mp3",
+    isIntro: true,
+    quizTitle: "📝 入門隨堂測驗",
+    quiz: [
       {
-        id: 0,
-        tab: "📘 入門篇：認識廔管",
-        title: "📘 入門篇：認識洗腎生命線",
-        text: "洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",
-        mp3: "audio/s0_intro.mp3",
-        isIntro: true,
-        quizTitle: "📝 入門隨堂測驗",
-        quiz: [
-          {
-            q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",
-            opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"],
-            ans: 1,
-            praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
-            explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
-            mp3Q: "audio/s0_q1.mp3",
-            mp3Ok: "audio/s0_ok1.mp3",
-            mp3No: "audio/s0_no1.mp3"
-          },
-          {
-            q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？",
-            opts: ["兩側的直線段", "U 型轉彎處", "任何地方都可以"],
-            ans: 1,
-            praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",
-            explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動也要摸兩側的直線段喔！",
-            mp3Q: "audio/s0_q2.mp3",
-            mp3Ok: "audio/s0_ok2.mp3",
-            mp3No: "audio/s0_no2.mp3"
-          }
-        ]
+        q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",
+        opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"],
+        ans: 1,
+        praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
+        explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
+        mp3Q: "audio/s0_q1.mp3",
+        mp3Ok: "audio/s0_ok1.mp3",
+        mp3No: "audio/s0_no1.mp3"
       },
       {
-        id: 1,
-        tab: "🩹 第 1 階段：術後保護",
-        title: "第 1 階段：術後未拆線保護期",
-        text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。",
-        img: "images/stage1.png",
-        mp3: "audio/s1_intro.mp3",
-        quizTitle: "📝 第 1 階段測驗",
-        quiz: [
-          {
-            q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？",
-            opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"],
-            ans: 1,
-            praise: "太棒了！您答對囉！觀念非常正確！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
-            explain: "沒關係，差一點點！正確答案是第 2 個：立即無菌換藥並保持乾燥。因為潮濕的紗布容易滋生細菌引發傷口發炎，用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
-            mp3Q: "audio/s1_q1.mp3",
-            mp3Ok: "audio/s1_ok1.mp3",
-            mp3No: "audio/s1_no1.mp3"
-          },
-          {
-            q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",
-            opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"],
-            ans: 0,
-            praise: "答對了，非常厲害！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流，讓手部消腫得更快！",
-            explain: "沒關係，我們一起記起來！正確答案是第 1 個：休息時用枕頭墊高於心臟。剛開完刀還沒拆線前，千萬不可以熱敷或提重物運動，否則傷口容易裂開流血喔！",
-            mp3Q: "audio/s1_q2.mp3",
-            mp3Ok: "audio/s1_ok2.mp3",
-            mp3No: "audio/s1_no2.mp3"
-          }
-        ]
+        q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？",
+        opts: ["兩側的直線段", "U 型轉彎處", "任何地方都可以"],
+        ans: 1,
+        praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",
+        explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動也要摸兩側的直線段喔！",
+        mp3Q: "audio/s0_q2.mp3",
+        mp3Ok: "audio/s0_ok2.mp3",
+        mp3No: "audio/s0_no2.mp3"
+      }
+    ]
+  },
+  {
+    id: 1,
+    tab: "🩹 第 1 階段：術後保護",
+    title: "第 1 階段：術後未拆線保護期",
+    text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。",
+    img: "images/stage1.png",
+    mp3: "audio/s1_intro.mp3",
+    quizTitle: "📝 第 1 階段測驗",
+    quiz: [
+      {
+        q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？",
+        opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"],
+        ans: 1,
+        praise: "太棒了！您答對囉！觀念非常正確！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
+        explain: "沒關係，差一點點！正確答案是第 2 個：立即無菌換藥並保持乾燥。因為潮濕的紗布容易滋生細菌引發傷口發炎，用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
+        mp3Q: "audio/s1_q1.mp3",
+        mp3Ok: "audio/s1_ok1.mp3",
+        mp3No: "audio/s1_no1.mp3"
       },
       {
-        id: 2,
-        tab: "✊ 第 2 階段：手臂運動",
-        hasSubType: true,
-        variants: {
-          AVF_F: {
-            badgeClass: "badge-avf",
-            badge: "🔵 前臂自體廔管（AVF）－ 集中訓練前臂血管",
-            title: "第 2 階段：前臂自體廔管運動",
-            text: "前臂自體廔管建立在手腕附近，拆線後需重點訓練前臂肌肉收縮，把血液往上泵入前臂靜脈，每次 10～15 分鐘，每天 3～4 次。",
-            exercises: [
-              { tag: "動作 1", name: "前臂握軟球運動", desc: "手握軟球用力握緊默數 5 秒，再完全張開放鬆，刺激手腕至手肘段血管脹大。" },
-              { tag: "動作 2", name: "手腕屈伸運動", desc: "前臂平放桌面，手掌慢慢向上勾起 5 秒再向下壓平，帶動前臂表淺靜脈充血。" },
-              { tag: "動作 3", name: "手指逐一對捏", desc: "大拇指依序與食指、中指、無名指、小指用力對捏各 3 秒，強化遠端血流回流。" }
-            ],
-            img: "images/stage2_avf_forearm.png",
-            mp3: "audio/s2_avf_f_intro.mp3",
-            quizTitle: "📝 測驗：前臂自體廔管運動",
-            quiz: [
-              {
-                q: "前臂自體廔管（位置在手腕處）拆線後，除了握軟球外，還可以做哪個動作加強前臂血管擴張？",
-                opts: ["手腕向上勾起與向下壓平的屈伸運動", "提 5 公斤重物甩手", "用橡皮筋綁住手肘一整天"],
-                ans: 0,
-                praise: "答對了！手腕屈伸運動能直接帶動前臂肌肉收縮，幫助手腕到前臂的血管長得更粗壯！",
-                explain: "正確答案是第 1 個：手腕屈伸運動。絕對不可提重物或自行用橡皮筋長時間綁住手臂，以免血管受傷或栓塞！",
-                mp3Q: "audio/s2_avf_f_q1.mp3",
-                mp3Ok: "audio/s2_avf_f_ok1.mp3",
-                mp3No: "audio/s2_avf_f_no1.mp3"
-              },
-              {
-                q: "做前臂握球運動時，正確的「握、放」節奏是什麼？",
-                opts: ["死握不放持續 10 分鐘", "用力握緊數 5 秒後完全放鬆，重複循環", "越快越好，1 秒捏 3 下"],
-                ans: 1,
-                praise: "非常正確！一握一放（握緊 5 秒、完全放鬆）才能讓血液有節奏地充盈血管！",
-                explain: "正確答案是第 2 個：用力握緊數 5 秒後完全放鬆。一直握緊不放反而會阻斷血液循環喔！",
-                mp3Q: "audio/s2_avf_f_q2.mp3",
-                mp3Ok: "audio/s2_avf_f_ok2.mp3",
-                mp3No: "audio/s2_avf_f_no2.mp3"
-              }
-            ]
-          },
-          AVF_U: {
-            badgeClass: "badge-avf",
-            badge: "🔵 上臂自體廔管（AVF）－ 集中訓練上臂血管",
-            title: "第 2 階段：上臂自體廔管運動",
-            text: "上臂自體廔管建立在手肘上方，光靠握球力量較難傳到上臂，拆線後必須搭配「手肘與上臂肌肉運動」，直接把血流推進上臂靜脈，每次 10～15 分鐘，每天 3～4 次。",
-            exercises: [
-              { tag: "動作 1", name: "空手手肘彎舉（不拿重物）", desc: "手臂自然下垂，掌心朝上慢慢彎曲手肘靠近肩膀，停留 5 秒再放下，直接鍛鍊上臂二頭肌泵血。" },
-              { tag: "動作 2", name: "上臂夾緊內收運動", desc: "手肘微彎貼近身體側面，上臂用力向肋骨方向輕夾緊 5 秒後放鬆，直接刺激上臂內側靜脈擴張。" },
-              { tag: "動作 3", name: "搭配握軟球運動", desc: "在手肘彎曲時同步握緊軟球 5 秒再放鬆，讓前臂與上臂血流串聯更順暢。" }
-            ],
-            img: "images/stage2_avf_upper.png",
-            mp3: "audio/s2_avf_u_intro.mp3",
-            quizTitle: "📝 測驗：上臂自體廔管運動",
-            quiz: [
-              {
-                q: "上臂自體廔管（位置在手肘上方）除了握球外，哪一個動作最能直接刺激「上臂」血管脹大？",
-                opts: ["空手做手肘彎曲伸直（二頭肌彎舉）", "只動腳趾頭", "單手提滿水的水桶"],
-                ans: 0,
-                praise: "答對了！上臂廔管位置較高，搭配空手手肘彎舉與上臂夾緊動作，才能直接帶動上臂肌肉幫浦、讓上臂血管變粗！",
-                explain: "正確答案是第 1 個：空手做手肘彎曲伸直。因為上臂廔管在手肘上方，單靠手指握球力量較弱，加上手肘屈伸效果最好（但不可提水桶重物喔）！",
-                mp3Q: "audio/s2_avf_u_q1.mp3",
-                mp3Ok: "audio/s2_avf_u_ok1.mp3",
-                mp3No: "audio/s2_avf_u_no1.mp3"
-              },
-              {
-                q: "做上臂手肘彎舉運動時，手上應該拿東西嗎？",
-                opts: ["要拿 3 公斤啞鈴才有效", "空手或只握一顆軟球即可，不可拿重物", "要掛著裝滿水的購物袋"],
-                ans: 1,
-                praise: "太棒了！空手或搭配軟球就足夠刺激肌肉泵血，千萬不可以拿重物壓迫上臂血管！",
-                explain: "正確答案是第 2 個：空手或只握一顆軟球即可。開刀手臂嚴禁提重物，避免血管壓力過大受傷！",
-                mp3Q: "audio/s2_avf_u_q2.mp3",
-                mp3Ok: "audio/s2_avf_u_ok2.mp3",
-                mp3No: "audio/s2_avf_u_no2.mp3"
-              }
-            ]
-          },
-          AVG_F: {
-            badgeClass: "badge-avg",
-            badge: "🟠 前臂人工血管（AVG）－ 溫和消腫與末梢循環",
-            title: "第 2 階段：前臂人工血管運動",
+        q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",
+        opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"],
+        ans: 0,
+        praise: "答對了，非常厲害！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流，讓手部消腫得更快！",
+        explain: "沒關係，我們一起記起來！正確答案是第 1 個：休息時用枕頭墊高於心臟。剛開完刀還沒拆線前，千萬不可以熱敷或提重物運動，否則傷口容易裂開流血喔！",
+        mp3Q: "audio/s1_q2.mp3",
+        mp3Ok: "audio/s1_ok2.mp3",
+        mp3No: "audio/s1_no2.mp3"
+      }
+    ]
+  }
+];
+
+var TYPES = [
+  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
+  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
+  { k: "AVG_FS", name: "前臂人工－直型", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。" },
+  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。" },
+  { k: "AVG_US", name: "上臂人工－直型", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。" },
+  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
+  { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
+];
+
+// ==========================================
+// ⚙️ 【系統核心區】以下程式碼不需更動
+// ==========================================
+var API = location.origin;
+var pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+var au = null;
+var lastLang = "zh";
+var state = { stageIdx: 0, selectedType: "", scores: {}, done: {} };
+
+// 語音播放控制（支援實體 MP3 與內建國語語音備援）
+function playVoice(mp3Path, fallbackText, lang) {
+  lastLang = lang || "zh";
+  if (au) { au.pause(); au = null; }
+  if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
+
+  // 若為台語，預設尋找檔名加上 _tw 的音檔（例如 audio/s0_intro_tw.mp3）
+  var targetMp3 = (lang === "tw" && mp3Path) ? mp3Path.replace(".mp3", "_tw.mp3") : mp3Path;
+
+  if (targetMp3) {
+    au = new Audio(targetMp3);
+    au.play().catch(function() {
+      speakFallback(fallbackText);
+    });
+  } else {
+    speakFallback(fallbackText);
+  }
+}
+
+function speakFallback(text) {
+  if ("speechSynthesis" in window && text) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-TW";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// 內建手部血管示意圖（當尚未放入 PNG 圖片時自動顯示）
+function armSVG(k, h) {
+  var base = '<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+    '<line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>' +
+    '<text x="102" y="99" font-size="10" fill="#64748b">手肘</text>' +
+    '<path d="M68,12 L68,175" stroke="#ef4444" stroke-width="3.5" fill="none"/>' +
+    '<path d="M82,12 L82,175" stroke="#3b82f6" stroke-width="3.5" fill="none"/>';
+  var map = {
+    AVF_F: '<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>',
+    AVF_U: '<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>',
+    AVG_FS: '<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_FU: '<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_US: '<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_UU: '<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>'
+  };
+  return '<svg viewBox="0 0 130 205" style="height:' + h + 'px;width:auto;display:block;margin:auto">' + base + (map[k] || "") + '</svg>';
+}
+
+function mountDiagram(el, k, file, h) {
+  if (!file) {
+    el.innerHTML = '<div style="height:' + h + 'px;display:flex;align-items:center;justify-content:center;font-size:28px;">❓</div>';
+    return;
+  }
+  var img = new Image();
+  img.src = file;
+  img.style.maxHeight = h + "px";
+  img.style.width = "auto";
+  img.style.objectFit = "contain";
+  img.onload = function() { el.appendChild(img); };
+  img.onerror = function() { el.innerHTML = armSVG(k, h); };
+}
+
+function buildIntroExtras() {
+  var html = '<div class="legend"><span>🔴 動脈</span><span>🔵 靜脈</span><span>⚪ 人工軟管</span><span>┅ 手肘關節</span></div>' +
+    '<div class="sec-title">1. 自體廔管（AVF）－ 自己的動靜脈直接相接</div>' +
+    '<div class="grid2">' +
+      '<div class="box"><div class="slot" data-k="AVF_F" data-f="images/stage0_avf_forearm.png"></div><b>前臂自體廔管</b><br><small>靠近手腕處相接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVF_U" data-f="images/stage0_avf_upper.png"></div><b>上臂自體廔管</b><br><small>靠近手肘上方相接</small></div>' +
+    '</div>' +
+    '<div class="sec-title">2. 人工血管（AVG）－ 植入人工軟管橋接</div>' +
+    '<div class="grid2">' +
+ 
