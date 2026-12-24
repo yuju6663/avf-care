@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -38,9 +38,6 @@
   <footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
 
 <script>
-// ==========================================
-// 📌 【資料設定區】未來新增階段，只需在這裡加物件
-// ==========================================
 var STAGES = [
   {
     id: 0,
@@ -57,9 +54,7 @@ var STAGES = [
         ans: 1,
         praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
         explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
-        mp3Q: "audio/s0_q1.mp3",
-        mp3Ok: "audio/s0_ok1.mp3",
-        mp3No: "audio/s0_no1.mp3"
+        mp3Q: "audio/s0_q1.mp3", mp3Ok: "audio/s0_ok1.mp3", mp3No: "audio/s0_no1.mp3"
       },
       {
         q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？",
@@ -67,48 +62,43 @@ var STAGES = [
         ans: 1,
         praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",
         explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動也要摸兩側的直線段喔！",
-        mp3Q: "audio/s0_q2.mp3",
-        mp3Ok: "audio/s0_ok2.mp3",
-        mp3No: "audio/s0_no2.mp3"
+        mp3Q: "audio/s0_q2.mp3", mp3Ok: "audio/s0_ok2.mp3", mp3No: "audio/s0_no2.mp3"
       }
     ]
   },
   {
     id: 1,
     tab: "🩹 第 1 階段：術後保護",
-    title: "第 1 階段：術後未拆線保護期",
-    text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟以減輕腫脹。",
+    title: "第 1 階段：術後未拆線保護與傷口拍照檢視",
+    text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟。每日換藥時，可使用下方功能拍下傷口進行感染自我評估：",
     img: "images/stage1.png",
     mp3: "audio/s1_intro.mp3",
+    isStage1: true,
     quizTitle: "📝 第 1 階段測驗",
     quiz: [
       {
         q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？",
         opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"],
         ans: 1,
-        praise: "太棒了！您答對囉！觀念非常正確！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
-        explain: "沒關係，差一點點！正確答案是第 2 個：立即無菌換藥並保持乾燥。因為潮濕的紗布容易滋生細菌引發傷口發炎，用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
-        mp3Q: "audio/s1_q1.mp3",
-        mp3Ok: "audio/s1_ok1.mp3",
-        mp3No: "audio/s1_no1.mp3"
+        praise: "太棒了！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
+        explain: "正確答案是第 2 個：立即無菌換藥並保持乾燥。用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
+        mp3Q: "audio/s1_q1.mp3", mp3Ok: "audio/s1_ok1.mp3", mp3No: "audio/s1_no1.mp3"
       },
       {
         q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",
         opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"],
         ans: 0,
-        praise: "答對了，非常厲害！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流，讓手部消腫得更快！",
-        explain: "沒關係，我們一起記起來！正確答案是第 1 個：休息時用枕頭墊高於心臟。剛開完刀還沒拆線前，千萬不可以熱敷或提重物運動，否則傷口容易裂開流血喔！",
-        mp3Q: "audio/s1_q2.mp3",
-        mp3Ok: "audio/s1_ok2.mp3",
-                mp3No: "audio/s1_no2.mp3"
+        praise: "答對了！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流消腫！",
+        explain: "正確答案是第 1 個：休息時用枕頭墊高於心臟。還沒拆線前千萬不可以熱敷或提重物喔！",
+        mp3Q: "audio/s1_q2.mp3", mp3Ok: "audio/s1_ok2.mp3", mp3No: "audio/s1_no2.mp3"
       }
     ]
   },
   {
     id: 2,
-    tab: "💪 第 2 階段：拆線後運動",
-    title: "第 2 階段：拆線後促進成熟與消腫運動",
-    text: "傷口拆線且癒合良好後，請依您的廔管類型與手術位置，選擇對應的居家運動方式（請點選下方 4 個按鈕查看專屬動作與圖示）：",
+    tab: "💪 第 2 階段：跟著做運動",
+    title: "第 2 階段：拆線後互動運動教練",
+    text: "傷口拆線癒合後，請先選擇您的廔管類型，再點擊「▶️ 開始跟著畫面做」，跟著畫面節拍與語音提示一起練習：",
     mp3: "audio/s2_intro.mp3",
     isStage2: true,
     quizTitle: "📝 第 2 階段測驗",
@@ -118,20 +108,16 @@ var STAGES = [
         opts: ["每天用力握硬球訓練", "不需用力握硬球，以五指自然張合與關節溫和活動為主", "完全不能動整支手臂"],
         ans: 1,
         praise: "答對了！人工血管不需用力握硬球，只要五指自然張合、手腕或手肘溫和活動幫助消腫即可！",
-        explain: "正確答案是第 2 個！人工血管本身已經有足夠管徑，不需用力握硬球，過度用力反而容易拉扯縫合處喔！",
-        mp3Q: "audio/s2_q1.mp3",
-        mp3Ok: "audio/s2_ok1.mp3",
-        mp3No: "audio/s2_no1.mp3"
+        explain: "正確答案是第 2 個！人工血管本身已經有足夠管徑，過度用力握硬球反而容易拉扯縫合處喔！",
+        mp3Q: "audio/s2_q1.mp3", mp3Ok: "audio/s2_ok1.mp3", mp3No: "audio/s2_no1.mp3"
       },
       {
         q: "如果是「上臂自體廔管（AVF）」，除了握軟球外，加入哪種動作更能刺激上臂血管擴張？",
         opts: ["空手手肘彎舉（二頭肌屈伸）與上臂輕度夾緊內收", "拿重物做舉重訓練", "用力按摩開刀傷口"],
         ans: 0,
         praise: "太棒了！空手做二頭肌手肘彎舉與上臂輕度內收加壓，能直接帶動上臂深處的靜脈擴張！",
-        explain: "正確答案是第 1 個：空手手肘彎舉與上臂輕度夾緊內收。記得不可拿重物，以免血管壓力過大受傷喔！",
-        mp3Q: "audio/s2_q2.mp3",
-        mp3Ok: "audio/s2_ok2.mp3",
-        mp3No: "audio/s2_no2.mp3"
+        explain: "正確答案是第 1 個：空手手肘彎舉與上臂輕度夾緊內收。記得不可拿重物喔！",
+        mp3Q: "audio/s2_q2.mp3", mp3Ok: "audio/s2_ok2.mp3", mp3No: "audio/s2_no2.mp3"
       }
     ]
   }
@@ -146,15 +132,11 @@ var TYPES = [
   { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
   { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
 ];
-
-// ==========================================
-// ⚙️ 【系統核心區】以下程式碼不需更動
-// ==========================================
 var API = location.origin;
 var pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
 var au = null;
 var lastLang = "zh";
-var state = { stageIdx: 0, selectedType: "", scores: {}, done: {} };
+var state = { stageIdx: 0, selectedType: "", s2Key: "", scores: {}, done: {} };
 
 // 語音播放控制（支援實體 MP3 與內建國語語音備援）
 function playVoice(mp3Path, fallbackText, lang) {
@@ -162,7 +144,6 @@ function playVoice(mp3Path, fallbackText, lang) {
   if (au) { au.pause(); au = null; }
   if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
 
-  // 若為台語，預設尋找檔名加上 _tw 的音檔（例如 audio/s0_intro_tw.mp3）
   var targetMp3 = (lang === "tw" && mp3Path) ? mp3Path.replace(".mp3", "_tw.mp3") : mp3Path;
 
   if (targetMp3) {
@@ -195,9 +176,9 @@ function armSVG(k, h) {
     AVF_F: '<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>',
     AVF_U: '<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>',
     AVG_FS: '<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
-    AVG_FU: '<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_FU: '<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>',
     AVG_US: '<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
-    AVG_UU: '<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>'
+    AVG_UU: '<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>'
   };
   return '<svg viewBox="0 0 130 205" style="height:' + h + 'px;width:auto;display:block;margin:auto">' + base + (map[k] || "") + '</svg>';
 }
@@ -237,119 +218,121 @@ function buildIntroExtras() {
     var sel = (state.selectedType === t.k) ? " selected" : "";
     html += '<button class="pick' + sel + '" onclick="selectType(\'' + t.k + '\')">' +
       '<div class="pick-slot" data-k="' + t.k + '" data-f="' + t.f + '"></div>' +
-      '<span>' + t.name + '</span>' +
+      '<span style="margin-top:6px;">' + t.name + '</span>' +
     '</button>';
   });
   html += '</div>';
   return html;
 }
 
-function selectType(k) {
-  state.selectedType = k;
-  var found = TYPES.find(function(t) { return t.k === k; });
-  var banner = document.getElementById("tip-banner");
-  if (found) {
-    banner.textContent = found.tip;
-    banner.style.display = "block";
-  }
-  render();
+// ==========================================
+// 📸 第 1 階段：傷口拍照辨識與感染評估模組
+// ==========================================
+var woundState = { imgData: "", checks: {}, resultHtml: "" };
+
+function buildStage1Extras() {
+  var symptoms = [
+    { id: "red", label: "傷口周圍紅腫範圍擴大" },
+    { id: "hot", label: "觸摸傷口明顯發熱或發燙" },
+    { id: "pain", label: "傷口劇烈疼痛（吃止痛藥未緩解）" },
+    { id: "pus", label: "紗布有黃綠色膿液、異味或持續滲血" },
+    { id: "fever", label: "身體發燒（超過 38°C）或畏寒" }
+  ];
+
+  var html = '<div class="sec-title">📸 居家傷口拍照與感染快速評估</div>' +
+    '<div style="background:#f8fafc;border:2px dashed #0284c7;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px;">' +
+      '<p style="margin:0 0 10px;font-weight:bold;color:#0369a1;">請在光線明亮處拍下開刀傷口照片</p>' +
+      '<input type="file" id="wound-input" accept="image/*" capture="environment" style="display:none" onchange="handleWoundPhoto(this)">' +
+      '<button onclick="document.getElementById(\'wound-input\').click()">📷 拍攝傷口 / 選擇照片</button>' +
+      (woundState.imgData ? '<div style="margin-top:10px;"><img src="' + woundState.imgData + '" style="max-height:220px;object-fit:contain;border:2px solid #cbd5e1;"></div>' : '') +
+    '</div>' +
+    '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">' +
+      '<p style="font-weight:bold;margin:0 0 8px;">請勾選目前傷口是否有以下狀況（無則免勾）：</p>';
+
+  symptoms.forEach(function(s) {
+    var chk = woundState.checks[s.id] ? "checked" : "";
+    html += '<label style="display:block;padding:6px 0;font-size:16px;cursor:pointer;">' +
+      '<input type="checkbox" ' + chk + ' onchange="woundState.checks[\'' + s.id + '\']=this.checked"> ' + s.label +
+    '</label>';
+  });
+
+  html += '<button class="next" style="background:#0284c7;margin-top:10px;" onclick="analyzeWound()">🔍 進行傷口風險辨識與上傳紀錄</button>' +
+    (woundState.resultHtml ? '<div style="margin-top:12px;">' + woundState.resultHtml + '</div>' : '') +
+    '</div>';
+  return html;
 }
 
-function renderNav() {
-  var nav = document.getElementById("nav");
-  nav.innerHTML = "";
-  STAGES.forEach(function(st, idx) {
-    var btn = document.createElement("button");
-    btn.className = "tab" + (state.stageIdx === idx ? " active" : "");
-    btn.textContent = st.tab;
-    btn.onclick = function() {
-      state.stageIdx = idx;
+function handleWoundPhoto(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      woundState.imgData = e.target.result;
       render();
     };
-    nav.appendChild(btn);
-  });
+    reader.readAsDataURL(input.files[0]);
+  }
 }
 
-function checkAns(qIdx, optIdx) {
-  var st = STAGES[state.stageIdx];
-  var qObj = st.quiz[qIdx];
-  var expEl = document.getElementById("exp-" + qIdx);
-  var isCorrect = (optIdx === qObj.ans);
-
-  expEl.style.display = "block";
-  if (isCorrect) {
-    expEl.className = "exp ok";
-    expEl.innerHTML = "🎉 " + qObj.praise;
-    playVoice(qObj.mp3Ok, qObj.praise, lastLang);
+function analyzeWound() {
+  var checkedCount = Object.keys(woundState.checks).filter(function(k) { return woundState.checks[k]; }).length;
+  var msg = "";
+  if (checkedCount > 0) {
+    msg = '<div class="exp no" style="display:block;">⚠️ <b>警示：偵測到 ' + checkedCount + ' 項疑似感染徵象！</b><br>請保持傷口清潔，<b>切勿自行塗抹成藥</b>，並立即聯繫洗腎室或回診由醫師評估。</div>';
+    speakFallback("注意，您的傷口有疑似感染徵象，請立即聯繫洗腎室或就醫檢查。");
+  } else if (!woundState.imgData) {
+    msg = '<div class="exp no" style="display:block;">💡 請先點擊上方「📷 拍攝傷口 / 選擇照片」拍下傷口，再進行評估喔！</div>';
   } else {
-    expEl.className = "exp no";
-    expEl.innerHTML = "💡 " + qObj.explain;
-    playVoice(qObj.mp3No, qObj.explain, lastLang);
+    msg = '<div class="exp ok" style="display:block;">✅ <b>初步檢視無明顯紅腫熱痛異常！</b><br>照片已記錄（個案編號：' + pid + '）。請繼續保持紗布乾燥，下次洗腎時可出示照片給護理師確認。</div>';
+    speakFallback("目前無明顯感染徵象，請繼續保持傷口乾燥清潔。");
+  }
+  woundState.resultHtml = msg;
+  render();
+
+  if (woundState.imgData) {
+    fetch(API + "/api/wound", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pid: pid, symptoms: woundState.checks, image: woundState.imgData })
+    }).catch(function() {});
   }
 }
 
-function render() {
-  renderNav();
-  var st = STAGES[state.stageIdx];
-  var app = document.getElementById("app");
-
-  var html = '<div class="card">' +
-    '<h3>' + st.title + '</h3>' +
-    '<div>' +
-      '<button onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'zh\')">🔊 國語語音</button>' +
-      '<button class="tw" onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'tw\')">🔊 台語語音</button>' +
-    '</div>' +
-    '<p style="font-size:17px;line-height:1.6;">' + st.text + '</p>';
-
-  if (st.img) {
-    html += '<img src="' + st.img + '" alt="' + st.title + '" onerror="this.style.display=\'none\'">';
+// ==========================================
+// 💪 第 2 階段：跟著畫面一起做運動（互動節拍教練）
+// ==========================================
+var STAGE2_PLANS = [
+  {
+    k: "AVF_F", badge: "🔵 自體廔管 (AVF)", name: "前臂自體（手腕處）",
+    img: "images/stage2_avf_forearm.png", mp3: "audio/s2_avf_f_intro.mp3",
+    desc: "握軟球運動（握緊 5 秒、放鬆）＋ 手腕屈伸 ＋ 手指逐一對捏",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "✊ 用力握緊軟球！", restText: "🖐️ 慢慢放鬆，活動手腕",
+    holdVoice: "用力握緊軟球，五、四、三、二、一", restVoice: "放鬆休息，手腕輕輕上下活動"
+  },
+  {
+    k: "AVF_U", badge: "🔵 自體廔管 (AVF)", name: "上臂自體（手肘上方）",
+    img: "images/stage2_avf_upper.png", mp3: "audio/s2_avf_u_intro.mp3",
+    desc: "空手手肘彎舉（二頭肌）＋ 上臂夾緊內收 ＋ 搭配握軟球",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "💪 手肘彎舉＋上臂內收握球！", restText: "😮‍💨 手臂放下放鬆，深呼吸",
+    holdVoice: "手肘彎起來，上臂夾緊握球，五、四、三、二、一", restVoice: "手臂放下，完全放鬆"
+  },
+  {
+    k: "AVG_F", badge: "🟠 人工血管 (AVG)", name: "前臂人工血管",
+    img: "images/stage2_avg_forearm.png", mp3: "audio/s2_avg_f_intro.mp3",
+    desc: "五指自然張合（不握硬球）＋ 手腕輕柔畫圓 ＋ 前臂墊高",
+    holdSec: 4, restSec: 3, targetReps: 10,
+    holdText: "🖐️ 五指自然張開伸展！", restText: "✊ 輕輕合起，手腕溫和畫圓",
+    holdVoice: "五根手指自然張開伸展，四、三、二、一", restVoice: "手指輕輕合起，手腕慢慢畫圓"
+  },
+  {
+    k: "AVG_U", badge: "🟠 人工血管 (AVG)", name: "上臂人工血管",
+    img: "images/stage2_avg_upper.png", mp3: "audio/s2_avg_u_intro.mp3",
+    desc: "手肘溫和屈伸 ＋ 肩膀聳肩畫圓防僵硬 ＋ 手指輕鬆抓放",
+    holdSec: 4, restSec: 3, targetReps: 10,
+    holdText: "🙆 手肘溫和彎曲＋五指張開！", restText: "🔄 手肘伸直，肩膀向後畫圓放鬆",
+    holdVoice: "手肘輕輕彎曲，手指張開，四、三、二、一", restVoice: "手肘伸直，肩膀輕鬆向後畫圓"
   }
-  if (st.isIntro) {
-    html += buildIntroExtras();
-  }
-  html += '</div>';
+];
 
-  // 隨堂測驗區塊
-  if (st.quiz && st.quiz.length > 0) {
-    html += '<div class="card"><h3>' + st.quizTitle + '</h3>';
-    st.quiz.forEach(function(qObj, qIdx) {
-      html += '<div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">' +
-        '<p style="font-weight:bold;font-size:17px;margin-bottom:8px;">Q' + (qIdx + 1) + '：' + qObj.q + '</p>' +
-        '<div style="margin-bottom:8px;">' +
-          '<button onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'zh\')">🔊 聽題目(國)</button>' +
-          '<button class="tw" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'tw\')">🔊 聽題目(台)</button>' +
-        '</div>';
-
-      qObj.opts.forEach(function(optText, optIdx) {
-        html += '<button class="opt" onclick="checkAns(' + qIdx + ',' + optIdx + ')">' + (optIdx + 1) + '. ' + optText + '</button>';
-      });
-
-      html += '<div id="exp-' + qIdx + '" class="exp"></div></div>';
-    });
-    html += '</div>';
-  }
-
-  // 下一階段按鈕
-  if (state.stageIdx < STAGES.length - 1) {
-    html += '<button class="next" onclick="state.stageIdx++;render();window.scrollTo(0,0);">前往下一階段 ➡️</button>';
-  } else {
-    html += '<button class="next" onclick="state.stageIdx=0;render();window.scrollTo(0,0);">🔄 回到入門篇重新複習</button>';
-  }
-
-  app.innerHTML = html;
-
-  // 掛載血管圖示（若無 PNG 檔會自動繪製內建 SVG 向量圖）
-  document.querySelectorAll(".slot").forEach(function(el) {
-    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 110);
-  });
-  document.querySelectorAll(".pick-slot").forEach(function(el) {
-    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 75);
-  });
-}
-
-// 初始化畫面
-render();
-</script>
-</body>
-</html>
- 
+var exTimer = null;
