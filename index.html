@@ -240,6 +240,206 @@ function toggleEX() {
     if (EX.sec <= 0) {
       if (EX.phase === "hold") {
         if (EX.rep >= plan.reps) { stopEX(); say("恭喜完成今日運動目標！"); alert("🎉 完成 " + plan.reps + " 次練習！"); render(); return; }
-</script>
-</body>
-</html>
+<script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+<script>
+window.onerror = function(msg, url, line) {
+  var app = document.getElementById("app");
+  if (app && !app.innerHTML) {
+    app.textContent = "程式提示（第 " + line + " 行）：" + msg;
+  }
+};
+
+var AI = { hand: null, pose: null, ready: false, loading: false, err: "" };
+
+function initAI() {
+  if (AI.ready || AI.loading) return;
+  if (!window.FilesetResolver) {
+    AI.err = "⚠️ 離線環境或網路受限，無法載入 AI 鏡頭模型，請使用「純節拍倒數模式」。";
+    if (S.idx === 2) render();
+    return;
+  }
+  AI.loading = true;
+  window.FilesetResolver.forVisionTasks("https://jsdelivr.net").then(function(v) {
+    return Promise.all(Array.of(
+      window.HandLandmarker.createFromOptions(v, {
+        baseOptions: { modelAssetPath: "https://googleapis.com", delegate: "GPU" },
+        runningMode: "VIDEO", numHands: 1
+      }),
+      window.PoseLandmarker.createFromOptions(v, {
+        baseOptions: { modelAssetPath: "https://googleapis.com", delegate: "GPU" },
+        runningMode: "VIDEO", numPoses: 1
+      })
+    ));
+  }).then(function(m) {
+    AI.hand = m.at(0); AI.pose = m.at(1); AI.ready = true; AI.loading = false;
+    if (S.idx === 2) render();
+  }).catch(function() {
+    AI.loading = false; AI.err = "AI 模型載入失敗，請確認網路連線或切換至「純節拍倒數模式」。";
+    if (S.idx === 2) render();
+  });
+}
+
+var STAGES = Array.of(
+  {
+    id: 0, tab: "📘 入門篇", title: "📘 入門篇：認識洗腎生命線",
+    text: "洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，會建立在「前臂」或「上臂」不同位置。",
+    type: "intro",
+    quiz: Array.of(
+      { q: "植入「人造軟管」連接動靜脈，叫做什麼？", opts: Array.of("自體廔管（AVF）", "人工血管（AVG）", "臨時導管"), ans: 1, ok: "答對了！用人造軟管連接動靜脈稱為「人工血管（AVG）」！", no: "正確答案是第 2 個：人工血管（AVG）。" },
+      { q: "「U 型人工血管」哪個部位絕對不可打針？", opts: Array.of("兩側直線段", "U 型轉彎處", "都可以"), ans: 1, ok: "答對了！U 型轉彎處不可打針，要打在兩側直線段！", no: "正確答案是第 2 個：U 型轉彎處。" }
+    )
+  },
+  {
+    id: 1, tab: "🩹 第 1 階段", title: "第 1 階段：術後未拆線保護與傷口評估",
+    text: "術後前兩週尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟。",
+    type: "s1",
+    quiz: Array.of(
+      { q: "未拆線前洗澡弄濕紗布該怎麼辦？", opts: Array.of("吹風機吹乾", "立即無菌換藥並保持乾燥", "貼膠帶蓋住"), ans: 1, ok: "答對了！一旦弄濕應立即無菌換藥並保持乾燥。", no: "正確答案是第 2 個：立即無菌換藥並保持乾燥。" },
+      { q: "剛開完刀手臂腫脹，哪種做法最能消腫？", opts: Array.of("用枕頭墊高於心臟", "立刻拿啞鈴", "用熱毛巾熱敷"), ans: 0, ok: "答對了！用枕頭把手臂墊高於心臟可幫助消腫！", no: "正確答案是第 1 個：用枕頭墊高於心臟。" }
+    )
+  },
+  {
+    id: 2, tab: "💪 第 2 階段", title: "第 2 階段：拆線後 AI 互動運動教練",
+    text: "拆線癒合後，請先選擇廔管類型。可使用「前鏡頭 AI 動作偵測」自動算次數，或切換「純節拍倒數模式」：",
+    type: "s2",
+    quiz: Array.of(
+      { q: "「人工血管（AVG）」拆線後的運動哪項最正確？", opts: Array.of("用力握硬球", "不需握硬球，以五指自然張合與溫和活動為主", "完全不能動"), ans: 1, ok: "答對了！人工血管以五指自然張合、關節溫和活動為主即可！", no: "正確答案是第 2 個：不需用力握硬球。" },
+      { q: "「上臂自體廔管（AVF）」可加入哪種動作刺激血管擴張？", opts: Array.of("空手手肘彎舉與上臂輕度夾緊內收", "拿重物舉重", "用力按摩傷口"), ans: 0, ok: "答對了！空手手肘彎舉與上臂內收可帶動上臂血管擴張！", no: "正確答案是第 1 個：空手手肘彎舉與上臂輕度夾緊內收。" }
+    )
+  }
+);
+
+var TYPES = Array.of(
+  { k: "AVF_F", n: "前臂自體 (AVF)", tip: "✅ 已選【前臂自體廔管】：未拆線前保護手腕乾燥，拆線後再開始握球運動。" },
+  { k: "AVF_U", n: "上臂自體 (AVF)", tip: "✅ 已選【上臂自體廔管】：休息時墊高整支手臂消腫，衣袖勿過緊壓迫。" },
+  { k: "AVG_F", n: "前臂人工血管 (AVG)", tip: "✅ 已選【前臂人工血管】：U 型轉彎處不可打針，每日輕摸直線段確認震動。" },
+  { k: "AVG_U", n: "上臂人工血管 (AVG)", tip: "✅ 已選【上臂人工血管】：上臂不可量血壓或提重物，每日輕摸確認震動。" }
+);
+
+var PLANS = Array.of(
+  { k: "AVF_F", b: "🔵 自體 (AVF)", n: "前臂自體（手腕）", desc: "握軟球 5 秒、放鬆 3 秒", guide: "手掌對準鏡頭，用力握拳 5 秒後完全張開五指！", hold: 5, rest: 3, reps: 10, hTxt: "✊ 用力握緊軟球！", rTxt: "🖐️ 慢慢放鬆張開五指" },
+  { k: "AVF_U", b: "🔵 自體 (AVF)", n: "上臂自體（上臂）", desc: "手肘彎舉＋上臂內收握球", guide: "退後半步讓上半身入鏡，彎曲手肘（≤105°）同時握拳 5 秒！", hold: 5, rest: 3, reps: 10, hTxt: "💪 手肘彎舉＋握緊軟球！", rTxt: "😮‍💨 手臂放下伸直放鬆" },
+  { k: "AVG_F", b: "🟠 人工 (AVG)", n: "前臂人工血管", desc: "五指自然張開 4 秒（不握硬球）", guide: "手掌對準鏡頭，五指自然張開伸展 4 秒再合起！", hold: 4, rest: 3, reps: 10, hTxt: "🖐️ 五指自然張開伸展！", rTxt: "✊ 輕輕合起，手腕畫圓" },
+  { k: "AVG_U", b: "🟠 人工 (AVG)", n: "上臂人工血管", desc: "手肘溫和彎曲＋五指張開", guide: "上半身入鏡，溫和彎曲手肘並張開五指 4 秒再伸直！", hold: 4, rest: 3, reps: 10, hTxt: "🙆 手肘溫和彎曲＋張指！", rTxt: "🔄 手肘伸直放鬆" }
+);
+
+var S = { idx: 0, type: "", pKey: "AVF_F" };
+var W = { img: "", chk: {}, msg: "", ok: false };
+var EX = { mode: "ai", run: false, phase: "idle", sec: 0, rep: 0, stream: null, raf: null, timer: null, ms: 0, lastT: 0, err: "" };
+
+function say(t) {
+  if ("speechSynthesis" in window && t) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = "zh-TW";
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function el(tag, cls, txt, fn) {
+  var d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (txt) d.textContent = txt;
+  if (fn) d.onclick = fn;
+  return d;
+}
+
+function stopEX() {
+  if (EX.timer) { clearInterval(EX.timer); EX.timer = null; }
+  if (EX.raf) { cancelAnimationFrame(EX.raf); EX.raf = null; }
+  if (EX.stream) { EX.stream.getTracks().forEach(function(t) { t.stop(); }); EX.stream = null; }
+  EX.run = false; EX.phase = "idle"; EX.ms = 0;
+}
+
+function getHandState(lms) {
+  if (!lms || !lms.length) return "unknown";
+  var lm = lms.at(0), w = lm.at(0), curl = 0, open = 0;
+  var pairs = Array.of({ t: 8, p: 6 }, { t: 12, p: 10 }, { t: 16, p: 14 }, { t: 20, p: 18 });
+  pairs.forEach(function(pair) {
+    var tp = lm.at(pair.t), pp = lm.at(pair.p);
+    var td = Math.hypot(tp.x - w.x, tp.y - w.y);
+    var pd = Math.hypot(pp.x - w.x, pp.y - w.y);
+    if (td < pd * 1.05) curl++;
+    if (td > pd * 1.25) open++;
+  });
+  return curl >= 3 ? "fist" : (open >= 3 ? "open" : "mid");
+}
+
+function calcAng(a, b, c) {
+  var ang = Math.abs((Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(a.y - b.y, a.x - b.x)) * 180 / Math.PI);
+  return Math.round(ang > 180 ? 360 - ang : ang);
+}
+
+async function startAI(plan) {
+  EX.err = "";
+  if (!AI.ready) {
+    initAI();
+    EX.err = AI.err || "⏳ AI 模型載入中（約 3～5 秒），請稍候再按一次開始，或切換「純節拍倒數模式」。";
+    render(); return;
+  }
+  try {
+    EX.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    EX.run = true; EX.phase = "hold"; EX.rep = 1; EX.sec = plan.hold; EX.ms = 0; EX.lastT = performance.now();
+    say("開始練習，第 1 次，" + plan.hTxt);
+    render();
+    var v = document.getElementById("vid"), c = document.getElementById("cvs"), ctx = c.getContext("2d");
+    v.srcObject = EX.stream; await v.play();
+    function loop(now) {
+      if (!EX.run || EX.mode !== "ai") return;
+      var dt = now - EX.lastT; EX.lastT = now;
+      if (v.readyState >= 2) {
+        c.width = v.videoWidth; c.height = v.videoHeight; ctx.clearRect(0, 0, c.width, c.height);
+        var hRes = AI.hand.detectForVideo(v, now), hs = getHandState(hRes.landmarks);
+        if (hRes.landmarks && hRes.landmarks.length) {
+          ctx.fillStyle = hs === "fist" ? "#ef4444" : "#10b981";
+          hRes.landmarks.at(0).forEach(function(p) { ctx.beginPath(); ctx.arc(p.x * c.width, p.y * c.height, 5, 0, 7); ctx.fill(); });
+        }
+        var ang = null, bent = false, str = false;
+        if (plan.k === "AVF_U" || plan.k === "AVG_U") {
+          var pRes = AI.pose.detectForVideo(v, now);
+          if (pRes.landmarks && pRes.landmarks.length) {
+            var p = pRes.landmarks.at(0);
+            var useL = (p.at(11).visibility + p.at(13).visibility) > (p.at(12).visibility + p.at(14).visibility);
+            var s = useL ? p.at(11) : p.at(12), e = useL ? p.at(13) : p.at(14), w = useL ? p.at(15) : p.at(16);
+            if (s.visibility > 0.5 && e.visibility > 0.5 && w.visibility > 0.5) {
+              ang = calcAng(s, e, w); bent = ang <= 105; str = ang >= 140;
+              ctx.strokeStyle = bent ? "#f59e0b" : "#38bdf8"; ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.moveTo(s.x * c.width, s.y * c.height); ctx.lineTo(e.x * c.width, e.y * c.height); ctx.lineTo(w.x * c.width, w.y * c.height); ctx.stroke();
+            }
+          }
+        }
+        var holdOk = (plan.k === "AVF_F" && hs === "fist") || (plan.k === "AVF_U" && hs === "fist" && (bent || ang === null)) || (plan.k === "AVG_F" && hs === "open") || (plan.k === "AVG_U" && hs === "open" && (bent || ang === null));
+        var restOk = (plan.k === "AVF_F" && hs === "open") || (plan.k === "AVF_U" && hs === "open" && (str || ang === null)) || (plan.k === "AVG_F" && hs !== "open") || (plan.k === "AVG_U" && (str || hs !== "open"));
+        var hudTxt = "";
+        if (EX.phase === "hold") {
+          if (holdOk) {
+            EX.ms += dt; EX.sec = Math.max(0, Math.ceil((plan.hold * 1000 - EX.ms) / 1000));
+            hudTxt = "✅ 動作標準！維持 " + EX.sec + " 秒";
+            if (EX.ms >= plan.hold * 1000) {
+              if (EX.rep >= plan.reps) { stopEX(); say("恭喜完成今日運動目標！"); alert("🎉 完成 " + plan.reps + " 次練習！"); render(); return; }
+              EX.phase = "rest"; EX.ms = 0; EX.sec = plan.rest; say(plan.rTxt);
+            }
+          } else { hudTxt = "👀 請做出動作：" + plan.hTxt; }
+        } else {
+          if (restOk || hs !== "unknown") {
+            EX.ms += dt; EX.sec = Math.max(0, Math.ceil((plan.rest * 1000 - EX.ms) / 1000));
+            hudTxt = "😮‍💨 放鬆休息中（" + EX.sec + " 秒）";
+            if (EX.ms >= plan.rest * 1000) { EX.rep++; EX.phase = "hold"; EX.ms = 0; EX.sec = plan.hold; say("第 " + EX.rep + " 次"); }
+          }
+        }
+        var hud = document.getElementById("hud");
+        if (hud) hud.textContent = hudTxt + " ｜ 手勢：" + (hs === "fist" ? "握拳" : (hs === "open" ? "張開" : "偵測中")) + (ang !== null ? " ｜ 手肘：" + ang + "°" : "") + " ｜ 第 " + EX.rep + "/" + plan.reps + " 次";
+      }
+      EX.raf = requestAnimationFrame(loop);
+    }
+    EX.raf = requestAnimationFrame(loop);
+  } catch (e) {
+    EX.err = "⚠️ 無法開啟前鏡頭（請確認相機權限），您可點擊上方切換「純節拍倒數模式」。";
+    stopEX(); render();
+  }
+}
+
+function toggleEX() {
+  if (EX.run) { stopEX(); render(); return; }
+  var plan = PLANS.find(function(p) { return p.k === S.pKey; }) || PLANS.at(0);
+  if (EX.mode === "ai") { startAI(plan); return; }
