@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>廔管全期居家照護網</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 16px; background: #f8fafc; color: #1e293b; }
+    .nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+    .tab { padding: 10px 6px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 14px; font-weight: bold; cursor: pointer; line-height: 1.3; }
+    .tab.active { background: #0284c7; color: #fff; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px #0001; }
+    button { padding: 10px 14px; border: none; border-radius: 8px; background: #0284c7; color: #fff; font-size: 16px; cursor: pointer; margin: 4px 2px; }
+    .tw { background: #059669; }
+    .opt { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a; margin: 8px 0; font-size: 17px; line-height: 1.5; border: 1px solid #e2e8f0; }
+    .opt:hover { background: #e2e8f0; }
+    .exp { padding: 14px; border-radius: 8px; margin-top: 10px; display: none; line-height: 1.6; }
+    .ok { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
+    .no { background: #fffbeb; border-left: 5px solid #f59e0b; color: #92400e; }
+    img { width: 100%; border-radius: 8px; margin: 8px 0; }
+    .sec-title { font-weight: bold; color: #0369a1; margin: 14px 0 8px; padding-left: 8px; border-left: 4px solid #0284c7; }
+    .legend { display: flex; gap: 12px; font-size: 13px; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; margin: 10px 0; flex-wrap: wrap; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; font-size: 14px; }
+    .pick { background: #f8fafc; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; font-weight: bold; font-size: 14px; margin: 0; width: 100%; }
+    .pick.selected { border-color: #059669; background: #ecfdf5; color: #065f46; }
+    .tip { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; border-left: 5px solid #0284c7; }
+    .next { width: 100%; padding: 14px; background: #0f766e; font-size: 18px; font-weight: bold; margin-top: 8px; }
+    footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.6; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+    .anim-pulse { animation: pulseRing 1.4s infinite ease-in-out; transform-origin: center; }
+  </style>
+</head>
+<body>
+
+  <h2>🏥 廔管全期居家照護網</h2>
+  <div id="nav" class="nav"></div>
+  <div id="tip-banner" class="tip"></div>
+  <div id="app"></div>
+  <footer>
+    ⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。<br>
+    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+  </footer>
+
+<script>
+// ==========================================
+// 📌 【資料設定區】未來新增階段，只需在這裡加物件
+// ==========================================
+var STAGES = [
+  {
+    id: 0,
+    tab: "📘 入門篇",
+    title: "📘 入門篇：認識洗腎生命線",
+    text: "洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",
+    mp3: "audio/s0_intro.mp3",
+    isIntro: true,
+    quizTitle: "📝 入門隨堂測驗",
+    quiz: [
+      {
+        q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",
+        opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"],
+        ans: 1,
+        praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
+        explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
+        mp3Q: "audio/s0_q1.mp3", mp3Ok: "audio/s0_ok1.mp3", mp3No: "audio/s0_no1.mp3"
+      },
+      {
+        q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？",
+        opts: ["兩側的直線段", "U 型轉彎處", "任何地方都可以"],
+        ans: 1,
+        praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",
+        explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動也要摸兩側的直線段喔！",
+        mp3Q: "audio/s0_q2.mp3", mp3Ok: "audio/s0_ok2.mp3", mp3No: "audio/s0_no2.mp3"
+      }
+    ]
+  },
+  {
+    id: 1,
+    tab: "🩹 第 1 階段",
+    title: "第 1 階段：術後未拆線保護與傷口拍照檢視",
+    text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟。每日換藥時，可使用下方功能拍下傷口進行感染自我評估：",
+    img: "images/stage1.png",
+    mp3: "audio/s1_intro.mp3",
+    isStage1: true,
+    quizTitle: "📝 第 1 階段測驗",
+    quiz: [
+      {
+        q: "術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？",
+        opts: ["用吹風機吹乾", "立即無菌換藥並保持乾燥", "貼上膠帶蓋住"],
+        ans: 1,
+        praise: "太棒了！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",
+        explain: "正確答案是第 2 個：立即無菌換藥並保持乾燥。用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！",
+        mp3Q: "audio/s1_q1.mp3", mp3Ok: "audio/s1_ok1.mp3", mp3No: "audio/s1_no1.mp3"
+      },
+      {
+        q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",
+        opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"],
+        ans: 0,
+        praise: "答對了！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流消腫！",
+        explain: "正確答案是第 1 個：休息時用枕頭墊高於心臟。還沒拆線前千萬不可以熱敷或提重物喔！",
+        mp3Q: "audio/s1_q2.mp3", mp3Ok: "audio/s1_ok2.mp3", mp3No: "audio/s1_no2.mp3"
+      }
+    ]
+  },
+  {
+    id: 2,
+    tab: "💪 第 2 階段",
+    title: "第 2 階段：拆線後互動運動教練",
+    text: "傷口拆線癒合後，請先選擇您的廔管類型，再點擊「▶️ 開始跟著畫面做」，跟著畫面節拍與語音提示一起練習：",
+    mp3: "audio/s2_intro.mp3",
+    isStage2: true,
+    quizTitle: "📝 第 2 階段測驗",
+    quiz: [
+      {
+        q: "關於「人工血管（AVG）」拆線後的運動，下列哪項觀念最正確？",
+        opts: ["每天用力握硬球訓練", "不需用力握硬球，以五指自然張合與關節溫和活動為主", "完全不能動整支手臂"],
+        ans: 1,
+        praise: "答對了！人工血管不需用力握硬球，只要五指自然張合、手腕或手肘溫和活動幫助消腫即可！",
+        explain: "正確答案是第 2 個！人工血管本身已經有足夠管徑，過度用力握硬球反而容易拉扯縫合處喔！",
+        mp3Q: "audio/s2_q1.mp3", mp3Ok: "audio/s2_ok1.mp3", mp3No: "audio/s2_no1.mp3"
+      },
+      {
+        q: "如果是「上臂自體廔管（AVF）」，除了握軟球外，加入哪種動作更能刺激上臂血管擴張？",
+        opts: ["空手手肘彎舉（二頭肌屈伸）與上臂輕度夾緊內收", "拿重物做舉重訓練", "用力按摩開刀傷口"],
+        ans: 0,
+        praise: "太棒了！空手做二頭肌手肘彎舉與上臂輕度內收加壓，能直接帶動上臂深處的靜脈擴張！",
+        explain: "正確答案是第 1 個：空手手肘彎舉與上臂輕度夾緊內收。記得不可拿重物喔！",
+        mp3Q: "audio/s2_q2.mp3", mp3Ok: "audio/s2_ok2.mp3", mp3No: "audio/s2_no2.mp3"
+      }
+    ]
+  }
+];
+
+var TYPES = [
+  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。" },
+  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。" },
+  { k: "AVG_FS", name: "前臂人工－直型", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。" },
+  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。" },
+  { k: "AVG_US", name: "上臂人工－直型", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。" },
+  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
+  { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
+];
+
+// ==========================================
+// ⚙️ 【系統核心區】以下程式碼不需更動
+// ==========================================
+var API = location.origin;
+var pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
+var au = null;
+var lastLang = "zh";
+var state = { stageIdx: 0, selectedType: "", s2Key: "", scores: {}, done: {} };
+
+function playVoice(mp3Path, fallbackText, lang) {
+  lastLang = lang || "zh";
+  if (au) { au.pause(); au = null; }
+  if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
+
+  var targetMp3 = (lang === "tw" && mp3Path) ? mp3Path.replace(".mp3", "_tw.mp3") : mp3Path;
+
+  if (targetMp3) {
+    au = new Audio(targetMp3);
+    au.play().catch(function() {
+      speakFallback(fallbackText);
+    });
+  } else {
+    speakFallback(fallbackText);
+  }
+}
+
+function speakFallback(text) {
+  if ("speechSynthesis" in window && text) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-TW";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function armSVG(k, h) {
+  var base = '<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+    '<line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>' +
+    '<text x="102" y="99" font-size="10" fill="#64748b">手肘</text>' +
+    '<path d="M68,12 L68,175" stroke="#ef4444" stroke-width="3.5" fill="none"/>' +
+    '<path d="M82,12 L82,175" stroke="#3b82f6" stroke-width="3.5" fill="none"/>';
+  var map = {
+    AVF_F: '<path d="M68,168 Q75,168 82,162" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,98 L82,162" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="166" r="4" fill="#facc15"/>',
+    AVF_U: '<path d="M68,85 Q75,85 82,78" stroke="#8b5cf6" stroke-width="4" fill="none"/><path d="M82,15 L82,78" stroke="#3b82f6" stroke-width="5.5" fill="none"/><circle cx="75" cy="83" r="4" fill="#facc15"/>',
+    AVG_FS: '<path d="M68,168 L82,105" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,168 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_FU: '<path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,105 L68,162 Q75,176 82,162 L82,105" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>',
+    AVG_US: '<path d="M68,86 L82,22" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M68,86 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" stroke-linecap="round"/>',
+    AVG_UU: '<path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#475569" stroke-width="7" fill="none"/><path d="M68,22 L68,78 Q75,91 82,78 L82,22" stroke="#fff" stroke-width="4" stroke-dasharray="4,2" fill="none"/>'
+  };
+  return '<svg viewBox="0 0 130 205" style="height:' + h + 'px;width:auto;display:block;margin:auto">' + base + (map[k] || "") + '</svg>';
+}
+
+function mountDiagram(el, k, file, h) {
+  if (!file) {
+    el.innerHTML = '<div style="height:' + h + 'px;display:flex;align-items:center;justify-content:center;font-size:28px;">❓</div>';
+    return;
+  }
+  var img = new Image();
+  img.src = file;
+  img.style.maxHeight = h + "px";
+  img.style.width = "auto";
+  img.style.objectFit = "contain";
+  img.onload = function() { el.appendChild(img); };
+  img.onerror = function() { el.innerHTML = armSVG(k, h); };
+}
+
+function buildIntroExtras() {
+  var html = '<div class="legend"><span>🔴 動脈</span><span>🔵 靜脈</span><span>⚪ 人工軟管</span><span>┅ 手肘關節</span></div>' +
+    '<div class="sec-title">1. 自體廔管（AVF）－ 自己的動靜脈直接相接</div>' +
+    '<div class="grid2">' +
+      '<div class="box"><div class="slot" data-k="AVF_F" data-f="images/stage0_avf_forearm.png"></div><b>前臂自體廔管</b><br><small>靠近手腕處相接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVF_U" data-f="images/stage0_avf_upper.png"></div><b>上臂自體廔管</b><br><small>靠近手肘上方相接</small></div>' +
+    '</div>' +
+    '<div class="sec-title">2. 人工血管（AVG）－ 植入人工軟管橋接</div>' +
+    '<div class="grid2">' +
+      '<div class="box"><div class="slot" data-k="AVG_FS" data-f="images/stage0_avg_forearm_straight.png"></div><b>前臂人工－直型</b><br><small>前臂直線連接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_FU" data-f="images/stage0_avg_forearm_u.png"></div><b>前臂人工－U 型</b><br><small>前臂繞 U 字彎</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_US" data-f="images/stage0_avg_upper_straight.png"></div><b>上臂人工－直型</b><br><small>上臂直線連接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_UU" data-f="images/stage0_avg_upper_u.png"></div><b>上臂人工－U 型</b><br><small>上臂繞 U 字彎</small></div>' +
+    '</div>' +
+    '<div class="sec-title">3. 請點選您目前的廔管類型（系統將自動提示重點）</div>' +
+    '<div class="grid2">';
+
+  TYPES.forEach(function(t) {
+    var sel = (state.selectedType === t.k) ? " selected" : "";
+    html += '<button class="pick' + sel + '" onclick="selectType(\'' + t.k + '\')">' +
+      '<div class="pick-slot" data-k="' + t.k + '" data-f="' + t.f + '"></div>' +
+      '<span style="margin-top:6px;">' + t.name + '</span>' +
+    '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+
+// ==========================================
+// 📸 第 1 階段：傷口拍照辨識與感染評估模組
+// ==========================================
+var woundState = { imgData: "", checks: {}, resultHtml: "" };
+
+function buildStage1Extras() {
+  var symptoms = [
+    { id: "red", label: "傷口周圍紅腫範圍擴大" },
+    { id: "hot", label: "觸摸傷口明顯發熱或發燙" },
+    { id: "pain", label: "傷口劇烈疼痛（吃止痛藥未緩解）" },
+    { id: "pus", label: "紗布有黃綠色膿液、異味或持續滲血" },
+    { id: "fever", label: "身體發燒（超過 38°C）或畏寒" }
+  ];
+
+  var html = '<div class="sec-title">📸 居家傷口拍照與感染快速評估</div>' +
+    '<div style="background:#f8fafc;border:2px dashed #0284c7;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px;">' +
+      '<p style="margin:0 0 10px;font-weight:bold;color:#0369a1;">請在光線明亮處拍下開刀傷口照片</p>' +
+      '<input type="file" id="wound-input" accept="image/*" capture="environment" style="display:none" onchange="handleWoundPhoto(this)">' +
+      '<button onclick="document.getElementById(\'wound-input\').click()">📷 拍攝傷口 / 選擇照片</button>' +
+      (woundState.imgData ? '<div style="margin-top:10px;"><img src="' + woundState.imgData + '" style="max-height:220px;object-fit:contain;border:2px solid #cbd5e1;"></div>' : '') +
+    '</div>' +
+    '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">' +
+      '<p style="font-weight:bold;margin:0 0 8px;">請勾選目前傷口是否有以下狀況（無則免勾）：</p>';
+
+  symptoms.forEach(function(s) {
+    var chk = woundState.checks[s.id] ? "checked" : "";
+    html += '<label style="display:block;padding:6px 0;font-size:16px;cursor:pointer;">' +
+      '<input type="checkbox" ' + chk + ' onchange="woundState.checks[\'' + s.id + '\']=this.checked"> ' + s.label +
+    '</label>';
+  });
+
+  html += '<button class="next" style="background:#0284c7;margin-top:10px;" onclick="analyzeWound()">🔍 進行傷口風險辨識與上傳紀錄</button>' +
+    (woundState.resultHtml ? '<div style="margin-top:12px;">' + woundState.resultHtml + '</div>' : '') +
+    '</div>';
+  return html;
+}
+
+function handleWoundPhoto(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      woundState.imgData = e.target.result;
+      render();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function analyzeWound() {
+  var checkedCount = Object.keys(woundState.checks).filter(function(k) { return woundState.checks[k]; }).length;
+  var msg = "";
+  if (checkedCount > 0) {
+    msg = '<div class="exp no" style="display:block;">⚠️ <b>警示：偵測到 ' + checkedCount + ' 項疑似感染徵象！</b><br>請保持傷口清潔，<b>切勿自行塗抹成藥</b>，並立即聯繫洗腎室或回診由醫師評估。</div>';
+    speakFallback("注意，您的傷口有疑似感染徵象，請立即聯繫洗腎室或就醫檢查。");
+  } else if (!woundState.imgData) {
+    msg = '<div class="exp no" style="display:block;">💡 請先點擊上方「📷 拍攝傷口 / 選擇照片」拍下傷口，再進行評估喔！</div>';
+  } else {
+    msg = '<div class="exp ok" style="display:block;">✅ <b>初步檢視無明顯紅腫熱痛異常！</b><br>照片已記錄（個案編號：' + pid + '）。請繼續保持紗布乾燥，下次洗腎時可出示照片給護理師確認。</div>';
+    speakFallback("目前無明顯感染徵象，請繼續保持傷口乾燥清潔。");
+  }
+  woundState.resultHtml = msg;
+  render();
+
+  if (woundState.imgData) {
+    fetch(API + "/api/wound", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pid: pid, symptoms: woundState.checks, image: woundState.imgData })
+    }).catch(function() {});
+  }
+}
+
+// ==========================================
+// 💪 第 2 階段：跟著畫面一起做運動（互動節拍教練 + 動態SVG示範）
+// ==========================================
+var STAGE2_PLANS = [
+  {
+    k: "AVF_F", badge: "🔵 自體廔管 (AVF)", name: "前臂自體（手腕處）",
+    img: "images/stage2_avf_forearm.png", mp3: "audio/s2_avf_f_intro.mp3",
+    desc: "握軟球運動（握緊 5 秒、放鬆）＋ 手腕屈伸 ＋ 手指逐一對捏",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "✊ 用力握緊軟球！", restText: "🖐️ 慢慢放鬆，活動手腕",
+    holdVoice: "用力握緊軟球，五、四、三、二、一", restVoice: "放鬆休息，手腕輕輕上下活動"
+  },
+  {
+    k: "AVF_U", badge: "🔵 自體廔管 (AVF)", name: "上臂自體（手肘上方）",
+    img: "images/stage2_avf_upper.png", mp3: "audio/s2_avf_u_intro.mp3",
+    desc: "空手手肘彎舉（二頭肌）＋ 上臂夾緊內收 ＋ 搭配握軟球",
+    holdSec: 5, restSec: 3, targetReps: 10,
+    holdText: "💪 手肘彎舉＋上臂內收握球！", restText: "😮‍💨 手臂放下放鬆，深呼吸",
+    holdVoice: "手肘彎起來，上臂夾緊握球，五、四、三、二、一", restVoice: "手臂放下，完全放鬆"
+  },
+  {
+    k: "AVG_F", badge: "🟠 人工血管 (AVG)", name: "前臂人工血管",
+    img: "images/stage2_avg_forearm.png", mp3: "audio/s2_avg_f_intro.mp3",
+    desc: "五指自然張合（不握硬球）＋ 手腕輕柔畫圓 ＋ 前臂墊高",
+    holdSec: 4, restSec: 3, targetReps: 10,
+    holdText: "🖐️ 五指自然張開伸展！", restText: "✊ 輕輕合起，手腕溫和畫圓",
+    holdVoice: "五根手指自然張開伸展，四、三、二、一", restVoice: "手指輕輕合起，手腕慢慢畫圓"
+  },
+  {
+    k: "AVG_U", badge: "🟠 人工血管 (AVG)", name: "上臂人工血管",
+    img: "images/stage2_avg_upper.png", mp3: "audio/s2_avg_u_intro.mp3",
+    desc: "手肘溫和屈伸 ＋ 肩膀聳肩畫圓防僵硬 ＋ 手指輕鬆抓放",
+    holdSec: 4, restSec: 3, targetReps: 10,
+    holdText: "🙆 手肘溫和彎曲＋五指張開！", restText: "🔄 手肘伸直，肩膀向後畫圓放鬆",
+    holdVoice: "手肘輕輕彎曲，手指張開，四、三、二、一", restVoice: "手肘伸直，肩膀輕鬆向後畫圓"
+  }
+];
+
+var exTimer = null;
+var exState = { running: false, phase: "idle", secLeft: 0, rep: 0 };
+
+function exerciseSVG(k, phase) {
+  var isHold = (phase === "hold");
+  var isRest = (phase === "rest");
+  var pulse = isHold ? ' class="anim-pulse"' : '';
+
+  if (k === "AVF_F") {
+    var ballR = isHold ? 15 : 22;
+    var ballColor = isHold ? "#ef4444" : "#38bdf8";
+    var stateLabel = isHold ? "用力握緊軟球（前臂發力）" : (isRest ? "完全放鬆・手腕上下活動" : "準備握軟球（點擊下方開始）");
+    var fingers = isHold
+      ? '<rect x="115" y="64" width="32" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="76" width="34" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="88" width="32" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>' +
+        '<rect x="115" y="100" width="28" height="10" rx="5" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>'
+      : '<path d="M122,62 L156,46 M125,74 L164,66 M125,86 L164,86 M122,98 L156,108" stroke="#fde6d8" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M122,62 L156,46 M125,74 L164,66 M125,86 L164,86 M122,98 L156,108" stroke="#d6b49c" stroke-width="1.5" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="20" y="66" width="95" height="28" rx="14" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+      '<path d="M26,75 L108,75" stroke="#3b82f6" stroke-width="4" stroke-dasharray="6,3"/>' +
+      '<circle cx="132" cy="80" r="' + ballR + '" fill="' + ballColor + '"' + pulse + '/>' +
+      fingers +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">' + stateLabel + '</text>' +
+    '</svg>';
+  }
+
+  if (k === "AVF_U") {
+    var forearm = isHold
+      ? '<line x1="115" y1="95" x2="152" y2="42" stroke="#fde6d8" stroke-width="20" stroke-linecap="round"/>' +
+        '<line x1="115" y1="95" x2="152" y2="42" stroke="#d6b49c" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="155" cy="38" r="11" fill="#ef4444"' + pulse + '/>' +
+        '<path d="M135,62 Q155,62 155,78" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>'
+      : '<line x1="115" y1="95" x2="188" y2="95" stroke="#fde6d8" stroke-width="20" stroke-linecap="round"/>' +
+        '<line x1="115" y1="95" x2="188" y2="95" stroke="#d6b49c" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="195" cy="95" r="13" fill="#38bdf8"/>';
+    var stateLabelU = isHold ? "手肘彎舉＋上臂內收夾緊握球" : (isRest ? "手臂自然放下・完全放鬆" : "準備動作：空手二頭肌彎舉＋握球");
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="42" y="25" width="36" height="92" rx="12" fill="#e2e8f0"/>' +
+      '<text x="60" y="75" text-anchor="middle" font-size="12" fill="#475569">身體</text>' +
+      '<line x1="96" y1="32" x2="115" y2="95" stroke="#fde6d8" stroke-width="24" stroke-linecap="round"/>' +
+      '<line x1="100" y1="36" x2="113" y2="85" stroke="#3b82f6" stroke-width="4.5"/>' +
+      (isHold ? '<text x="85" y="65" font-size="16" fill="#dc2626" font-weight="bold">⬅</text>' : '') +
+      forearm +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">' + stateLabelU + '</text>' +
+    '</svg>';
+  }
+
+  if (k === "AVG_F") {
+    var wristRot = isRest ? ' transform="rotate(-18 115 80)"' : '';
+    var handFingers = isHold
+      ? '<line x1="128" y1="68" x2="168" y2="42" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="132" y1="76" x2="178" y2="64" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="132" y1="84" x2="180" y2="84" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="130" y1="92" x2="174" y2="104" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="122" y1="64" x2="146" y2="38" stroke="#fde6d8" stroke-width="8" stroke-linecap="round"/>' +
+        '<circle cx="152" cy="78" r="34" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"' + pulse + '/>'
+      : '<rect x="118" y="64" width="32" height="34" rx="12" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+        '<path d="M126,50 A26,26 0 1,1 126,110" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3"/>' +
+        '<text x="162" y="84" font-size="12" fill="#059669" font-weight="bold">↻ 畫圓</text>';
+    var stateLabelAF = isHold ? "五指自然張開伸展（不握硬球）" : (isRest ? "五指輕合・手腕溫和畫圓" : "準備動作：五指張合＋手腕畫圓");
+    return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+      '<rect x="24" y="66" width="90" height="28" rx="14" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
+      '<path d="M32,80 L102,80" stroke="#64748b" stroke-width="6" stroke-dasharray="5,3"/>' +
+      '<g' + wristRot + '>' + handFingers + '</g>' +
+      '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2410c">' + stateLabelAF + '</text>' +
+    '</svg>';
+  }
+
+  // AVG_U: 上臂人工血管（手肘溫和屈伸 + 肩膀畫圓 + 五指張合）
+  var elbowArm = isHold
+    ? '<line x1="120" y1="95" x2="162" y2="52" stroke="#fde6d8" stroke-width="18" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="182" y2="36" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="188" y2="48" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="162" y1="52" x2="186" y2="62" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>'
+    : '<line x1="120" y1="95" x2="185" y2="95" stroke="#fde6d8" stroke-width="18" stroke-linecap="round"/>';
+  var shoulderRing = isRest
+    ? '<circle cx="96" cy="36" r="18" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="5,3"' + pulse + '/>' +
+      '<text x="64" y="22" font-size="11" fill="#059669" font-weight="bold">↻ 肩膀畫圓</text>'
+    : '<circle cx="96" cy="36" r="11" fill="#fdba74"/>';
+  var stateLabelAU = isHold ? "手肘溫和彎曲＋五指輕鬆張開" : (isRest ? "手肘伸直・肩膀向後畫圓放鬆" : "準備動作：手肘屈伸＋肩膀畫圓");
+  return '<svg viewBox="0 0 260 155" style="width:100%;max-height:175px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px;">' +
+    '<rect x="44" y="28" width="36" height="90" rx="12" fill="#e2e8f0"/>' +
+    '<line x1="96" y1="36" x2="120" y2="95" stroke="#fde6d8" stroke-width="22" stroke-linecap="round"/>' +
+    '<path d="M98,44 L114,84" stroke="#64748b" stroke-width="6" stroke-dasharray="5,3"/>' +
+    shoulderRing +
+    elbowArm +
+    '<text x="130" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2410c">' + stateLabelAU + '</text>' +
+  '</svg>';
+}
+
+function mountExerciseVisual(el, k, imgFile, phase) {
+  var img = new Image();
+  img.src = imgFile;
+  img.style.maxHeight = "180px";
+  img.style.width = "100%";
+  img.style.objectFit = "contain";
+  img.style.background = "#fff";
+  img.style.padding = "6px";
+  img.style.borderRadius = "8px";
+  img.style.marginBottom = "12px";
+  img.onload = function() {
+    el.innerHTML = "";
+    el.appendChild(img);
+  };
+  img.onerror = function() {
+    el.innerHTML = exerciseSVG(k, phase);
+  };
+}
+
+function stopExercise() {
+  if (exTimer) { clearInterval(exTimer); exTimer = null; }
+  exState = { running: false, phase: "idle", secLeft: 0, rep: 0 };
+}
+
+function selectStage2Plan(k) {
+  stopExercise();
+  state.s2Key = k;
+  render();
+}
+
+function toggleExercise() {
+  if (exState.running) {
+    stopExercise();
+    render();
+    return;
+  }
+  var plan = STAGE2_PLANS.find(function(p) { return p.k === state.s2Key; }) || STAGE2_PLANS[0];
+  exState = { running: true, phase: "hold", secLeft: plan.holdSec, rep: 1 };
+  speakFallback("開始練習，" + plan.holdVoice);
+  render();
+
+  exTimer = setInterval(function() {
+    exState.secLeft--;
+    if (exState.secLeft <= 0) {
+      if (exState.phase === "hold") {
+        exState.phase = "rest";
+        exState.secLeft = plan.restSec;
+        speakFallback(plan.restVoice);
+      } else {
+        if (exState.rep >= plan.targetReps) {
+          stopExercise();
+          speakFallback("太棒了！您已經完成一回合十次的練習囉！");
+          alert("🎉 恭喜完成一回合（" + plan.targetReps + " 次）居家廔管運動！");
+          render();
+          return;
+        }
+        exState.rep++;
+        exState.phase = "hold";
+        exState.secLeft = plan.holdSec;
+        speakFallback("第" + exState.rep + "次，" + plan.holdVoice);
+      }
+    }
+    render();
+  }, 1000);
+}
+
+function buildStage2Extras() {
+  if (!state.s2Key) {
+    if (state.selectedType === "AVF_F") state.s2Key = "AVF_F";
+    else if (state.selectedType === "AVF_U") state.s2Key = "AVF_U";
+    else if (state.selectedType && state.selectedType.indexOf("AVG_F") === 0) state.s2Key = "AVG_F";
+    else if (state.selectedType && state.selectedType.indexOf("AVG_U") === 0) state.s2Key = "AVG_U";
+    else state.s2Key = "AVF_F";
+  }
+
+  var plan = STAGE2_PLANS.find(function(p) { return p.k === state.s2Key; }) || STAGE2_PLANS[0];
+  var isAvg = plan.k.indexOf("AVG") === 0;
+  var accent = isAvg ? "#ea580c" : "#0284c7";
+  var bgTint = isAvg ? "#fff7ed" : "#eff6ff";
+
+  var html = '<div class="sec-title">1. 點選您的廔管類型與位置</div><div class="grid2" style="margin-bottom:14px;">';
+  STAGE2_PLANS.forEach(function(p) {
+    var isSel = (p.k === plan.k);
+    var pAvg = p.k.indexOf("AVG") === 0;
+    html += '<button class="pick" style="border:' + (isSel ? '2px solid ' + (pAvg ? '#ea580c' : '#0284c7') : '2px solid #cbd5e1') + ';background:' + (isSel ? (pAvg ? '#fff7ed' : '#eff6ff') : '#f8fafc') + ';" onclick="selectStage2Plan(\'' + p.k + '\')">' +
+      '<small style="color:' + (pAvg ? '#c2410c' : '#0369a1') + ';">' + p.badge + '</small>' +
+      '<span style="font-size:15px;margin-top:4px;">' + p.name + '</span>' +
+    '</button>';
+  });
+  html += '</div>';
+
+  var circleColor = !exState.running ? "#94a3b8" : (exState.phase === "hold" ? "#dc2626" : "#059669");
+  var circleScale = (exState.running && exState.phase === "hold") ? "scale(1.08)" : "scale(0.95)";
+  var statusTitle = !exState.running ? "準備好了嗎？點擊下方按鈕跟著畫面節拍做" : (exState.phase === "hold" ? plan.holdText : plan.restText);
+
+  html += '<div style="background:' + bgTint + ';border:2px solid ' + accent + ';border-radius:12px;padding:16px;text-align:center;">' +
+    '<div style="font-weight:bold;font-size:17px;color:' + accent + ';margin-bottom:6px;">' + plan.badge + '｜' + plan.name + '</div>' +
+    '<p style="font-size:15px;margin:0 0 12px;color:#334155;">' + plan.desc + '</p>' +
+    '<div id="ex-visual-box" data-k="' + plan.k + '" data-img="' + plan.img + '">' + exerciseSVG(plan.k, exState.phase) + '</div>' +
+    '<div style="width:145px;height:145px;border-radius:50%;background:' + circleColor + ';color:#fff;margin:8px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.4s;transform:' + circleScale + ';box-shadow:0 4px 12px #0002;">' +
+      '<div style="font-size:15px;font-weight:bold;">' + (exState.running ? (exState.phase === "hold" ? "用力／維持" : "放鬆／活動") : "節拍引導") + '</div>' +
+      '<div style="font-size:38px;font-weight:bold;line-height:1.1;">' + (exState.running ? exState.secLeft + "秒" : "GO") + '</div>' +
+      '<div style="font-size:13px;">' + (exState.running ? "第 " + exState.rep + " / " + plan.targetReps + " 次" : "每回 10 次") + '</div>' +
+    '</div>' +
+    '<div style="font-size:18px;font-weight:bold;color:#0f172a;margin:10px 0;">' + statusTitle + '</div>' +
+    '<button class="next" style="background:' + (exState.running ? "#dc2626" : "#059669") + ';" onclick="toggleExercise()">' +
+      (exState.running ? "⏹️ 停止運動計時" : "▶️ 開始跟著畫面做（語音＋倒數）") +
+    '</button>' +
+  '</div>';
+
+  return html;
+}
+
+function selectType(k) {
+  state.selectedType = k;
+  state.s2Key = "";
+  var found = TYPES.find(function(t) { return t.k === k; });
+  var banner = document.getElementById("tip-banner");
+  if (found) {
+    banner.textContent = found.tip;
+    banner.style.display = "block";
+  }
+  render();
+}
+
+function renderNav() {
+  var nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  STAGES.forEach(function(st, idx) {
+    var btn = document.createElement("button");
+    btn.className = "tab" + (state.stageIdx === idx ? " active" : "");
+    btn.textContent = st.tab;
+    btn.onclick = function() {
+      stopExercise();
+      state.stageIdx = idx;
+      render();
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function checkAns(qIdx, optIdx) {
+  var st = STAGES[state.stageIdx];
+  var qObj = st.quiz[qIdx];
+  var expEl = document.getElementById("exp-" + qIdx);
+  var isCorrect = (optIdx === qObj.ans);
+
+  expEl.style.display = "block";
+  if (isCorrect) {
+    expEl.className = "exp ok";
+    expEl.innerHTML = "🎉 " + qObj.praise;
+    playVoice(qObj.mp3Ok, qObj.praise, lastLang);
+  } else {
+    expEl.className = "exp no";
+    expEl.innerHTML = "💡 " + qObj.explain;
+    playVoice(qObj.mp3No, qObj.explain, lastLang);
+  }
+}
+
+function render() {
+  renderNav();
+  var st = STAGES[state.stageIdx];
+  var app = document.getElementById("app");
+
+  var html = '<div class="card">' +
+    '<h3 style="margin-top:0;color:#0f172a;">' + st.title + '</h3>' +
+    '<div style="margin-bottom:10px;">' +
+      '<button onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'zh\')">🔊 國語語音</button>' +
+      '<button class="tw" onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'tw\')">🔊 台語語音</button>' +
+    '</div>' +
+    '<p style="font-size:17px;line-height:1.6;">' + st.text + '</p>';
+
+  if (st.img) {
+    html += '<img src="' + st.img + '" alt="' + st.title + '" onerror="this.style.display=\'none\'">';
+  }
+  if (st.isIntro) {
+    html += buildIntroExtras();
+  }
+  if (st.isStage1) {
+    html += buildStage1Extras();
+  }
+  if (st.isStage2) {
+    html += buildStage2Extras();
+  }
+  html += '</div>';
+
+  if (st.quiz && st.quiz.length > 0) {
+    html += '<div class="card"><h3 style="margin-top:0;color:#0369a1;">' + st.quizTitle + '</h3>';
+    st.quiz.forEach(function(qObj, qIdx) {
+      html += '<div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">' +
+        '<p style="font-weight:bold;font-size:17px;margin-bottom:8px;">Q' + (qIdx + 1) + '：' + qObj.q + '</p>' +
+        '<div style="margin-bottom:8px;">' +
+          '<button style="font-size:14px;padding:6px 10px;" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'zh\')">🔊 聽題目(國)</button>' +
+          '<button class="tw" style="font-size:14px;padding:6px 10px;" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'tw\')">🔊 聽題目(台)</button>' +
+        '</div>';
+
+      qObj.opts.forEach(function(optText, optIdx) {
+        html += '<button class="opt" onclick="checkAns(' + qIdx + ',' + optIdx + ')">' + (optIdx + 1) + '. ' + optText + '</button>';
+      });
+
+      html += '<div id="exp-' + qIdx + '" class="exp"></div></div>';
+    });
+    html += '</div>';
+  }
+
+  if (state.stageIdx < STAGES.length - 1) {
+    html += '<button class="next" onclick="stopExercise();state.stageIdx++;render();window.scrollTo(0,0);">前往下一階段 ➡️</button>';
+  } else {
+    html += '<button class="next" style="background:#0284c7;" onclick="stopExercise();state.stageIdx=0;render();window.scrollTo(0,0);">🔄 回到入門篇重新複習</button>';
+  }
+
+  app.innerHTML = html;
+
+  document.querySelectorAll(".slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 110);
+  });
+  document.querySelectorAll(".pick-slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 75);
+  });
+  var exBox = document.getElementById("ex-visual-box");
+  if (exBox) {
+    mountExerciseVisual(exBox, exBox.getAttribute("data-k"), exBox.getAttribute("data-img"), exState.phase);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
