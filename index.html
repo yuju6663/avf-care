@@ -194,4 +194,131 @@ function buildIntroExtras() {
     '</div>' +
     '<div class="sec-title">2. 人工血管（AVG）－ 植入人工軟管橋接</div>' +
     '<div class="grid2">' +
+      '<div class="box"><div class="slot" data-k="AVG_FS" data-f="images/stage0_avg_forearm_straight.png"></div><b>前臂人工－直型</b><br><small>前臂直線連接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_FU" data-f="images/stage0_avg_forearm_u.png"></div><b>前臂人工－U 型</b><br><small>前臂繞 U 字彎</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_US" data-f="images/stage0_avg_upper_straight.png"></div><b>上臂人工－直型</b><br><small>上臂直線連接</small></div>' +
+      '<div class="box"><div class="slot" data-k="AVG_UU" data-f="images/stage0_avg_upper_u.png"></div><b>上臂人工－U 型</b><br><small>上臂繞 U 字彎</small></div>' +
+    '</div>' +
+    '<div class="sec-title">3. 請點選您目前的廔管類型（系統將自動提示重點）</div>' +
+    '<div class="grid2">';
+
+  TYPES.forEach(function(t) {
+    var sel = (state.selectedType === t.k) ? " selected" : "";
+    html += '<button class="pick' + sel + '" onclick="selectType(\'' + t.k + '\')">' +
+      '<div class="pick-slot" data-k="' + t.k + '" data-f="' + t.f + '"></div>' +
+      '<span>' + t.name + '</span>' +
+    '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function selectType(k) {
+  state.selectedType = k;
+  var found = TYPES.find(function(t) { return t.k === k; });
+  var banner = document.getElementById("tip-banner");
+  if (found) {
+    banner.textContent = found.tip;
+    banner.style.display = "block";
+  }
+  render();
+}
+
+function renderNav() {
+  var nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  STAGES.forEach(function(st, idx) {
+    var btn = document.createElement("button");
+    btn.className = "tab" + (state.stageIdx === idx ? " active" : "");
+    btn.textContent = st.tab;
+    btn.onclick = function() {
+      state.stageIdx = idx;
+      render();
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function checkAns(qIdx, optIdx) {
+  var st = STAGES[state.stageIdx];
+  var qObj = st.quiz[qIdx];
+  var expEl = document.getElementById("exp-" + qIdx);
+  var isCorrect = (optIdx === qObj.ans);
+
+  expEl.style.display = "block";
+  if (isCorrect) {
+    expEl.className = "exp ok";
+    expEl.innerHTML = "🎉 " + qObj.praise;
+    playVoice(qObj.mp3Ok, qObj.praise, lastLang);
+  } else {
+    expEl.className = "exp no";
+    expEl.innerHTML = "💡 " + qObj.explain;
+    playVoice(qObj.mp3No, qObj.explain, lastLang);
+  }
+}
+
+function render() {
+  renderNav();
+  var st = STAGES[state.stageIdx];
+  var app = document.getElementById("app");
+
+  var html = '<div class="card">' +
+    '<h3>' + st.title + '</h3>' +
+    '<div>' +
+      '<button onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'zh\')">🔊 國語語音</button>' +
+      '<button class="tw" onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'tw\')">🔊 台語語音</button>' +
+    '</div>' +
+    '<p style="font-size:17px;line-height:1.6;">' + st.text + '</p>';
+
+  if (st.img) {
+    html += '<img src="' + st.img + '" alt="' + st.title + '" onerror="this.style.display=\'none\'">';
+  }
+  if (st.isIntro) {
+    html += buildIntroExtras();
+  }
+  html += '</div>';
+
+  // 隨堂測驗區塊
+  if (st.quiz && st.quiz.length > 0) {
+    html += '<div class="card"><h3>' + st.quizTitle + '</h3>';
+    st.quiz.forEach(function(qObj, qIdx) {
+      html += '<div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">' +
+        '<p style="font-weight:bold;font-size:17px;margin-bottom:8px;">Q' + (qIdx + 1) + '：' + qObj.q + '</p>' +
+        '<div style="margin-bottom:8px;">' +
+          '<button onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'zh\')">🔊 聽題目(國)</button>' +
+          '<button class="tw" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'tw\')">🔊 聽題目(台)</button>' +
+        '</div>';
+
+      qObj.opts.forEach(function(optText, optIdx) {
+        html += '<button class="opt" onclick="checkAns(' + qIdx + ',' + optIdx + ')">' + (optIdx + 1) + '. ' + optText + '</button>';
+      });
+
+      html += '<div id="exp-' + qIdx + '" class="exp"></div></div>';
+    });
+    html += '</div>';
+  }
+
+  // 下一階段按鈕
+  if (state.stageIdx < STAGES.length - 1) {
+    html += '<button class="next" onclick="state.stageIdx++;render();window.scrollTo(0,0);">前往下一階段 ➡️</button>';
+  } else {
+    html += '<button class="next" onclick="state.stageIdx=0;render();window.scrollTo(0,0);">🔄 回到入門篇重新複習</button>';
+  }
+
+  app.innerHTML = html;
+
+  // 掛載血管圖示（若無 PNG 檔會自動繪製內建 SVG 向量圖）
+  document.querySelectorAll(".slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 110);
+  });
+  document.querySelectorAll(".pick-slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 75);
+  });
+}
+
+// 初始化畫面
+render();
+</script>
+</body>
+</html>
  
