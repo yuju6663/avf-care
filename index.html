@@ -6,8 +6,8 @@
   <title>廔管全期居家照護網</title>
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 16px; background: #f8fafc; color: #1e293b; }
-    .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .tab { padding: 12px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+    .tab { padding: 10px 6px; border: 2px solid #0284c7; border-radius: 10px; background: #fff; color: #0284c7; font-size: 14px; font-weight: bold; cursor: pointer; line-height: 1.3; }
     .tab.active { background: #0284c7; color: #fff; }
     .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px #0001; }
     button { padding: 10px 14px; border: none; border-radius: 8px; background: #0284c7; color: #fff; font-size: 16px; cursor: pointer; margin: 4px 2px; }
@@ -26,7 +26,7 @@
     .pick.selected { border-color: #059669; background: #ecfdf5; color: #065f46; }
     .tip { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-weight: bold; display: none; line-height: 1.5; border-left: 5px solid #0284c7; }
     .next { width: 100%; padding: 14px; background: #0f766e; font-size: 18px; font-weight: bold; margin-top: 8px; }
-    footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.5; }
+    footer { font-size: 13px; color: #64748b; text-align: center; margin-top: 24px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -35,13 +35,19 @@
   <div id="nav" class="nav"></div>
   <div id="tip-banner" class="tip"></div>
   <div id="app"></div>
-  <footer>⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。</footer>
+  <footer>
+    ⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。<br>
+    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+  </footer>
 
 <script>
+// ==========================================
+// 📌 【資料設定區】未來新增階段，只需在這裡加物件
+// ==========================================
 var STAGES = [
   {
     id: 0,
-    tab: "📘 入門篇：認識廔管",
+    tab: "📘 入門篇",
     title: "📘 入門篇：認識洗腎生命線",
     text: "洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",
     mp3: "audio/s0_intro.mp3",
@@ -68,7 +74,7 @@ var STAGES = [
   },
   {
     id: 1,
-    tab: "🩹 第 1 階段：術後保護",
+    tab: "🩹 第 1 階段",
     title: "第 1 階段：術後未拆線保護與傷口拍照檢視",
     text: "手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟。每日換藥時，可使用下方功能拍下傷口進行感染自我評估：",
     img: "images/stage1.png",
@@ -96,7 +102,7 @@ var STAGES = [
   },
   {
     id: 2,
-    tab: "💪 第 2 階段：跟著做運動",
+    tab: "💪 第 2 階段",
     title: "第 2 階段：拆線後互動運動教練",
     text: "傷口拆線癒合後，請先選擇您的廔管類型，再點擊「▶️ 開始跟著畫面做」，跟著畫面節拍與語音提示一起練習：",
     mp3: "audio/s2_intro.mp3",
@@ -132,13 +138,16 @@ var TYPES = [
   { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。" },
   { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
 ];
+
+// ==========================================
+// ⚙️ 【系統核心區】以下程式碼不需更動
+// ==========================================
 var API = location.origin;
 var pid = new URLSearchParams(location.search).get("id") || "AVF-2026-001";
 var au = null;
 var lastLang = "zh";
 var state = { stageIdx: 0, selectedType: "", s2Key: "", scores: {}, done: {} };
 
-// 語音播放控制（支援實體 MP3 與內建國語語音備援）
 function playVoice(mp3Path, fallbackText, lang) {
   lastLang = lang || "zh";
   if (au) { au.pause(); au = null; }
@@ -165,7 +174,6 @@ function speakFallback(text) {
   }
 }
 
-// 內建手部血管示意圖（當尚未放入 PNG 圖片時自動顯示）
 function armSVG(k, h) {
   var base = '<path d="M52,8 L98,8 L94,95 L90,175 L94,198 L56,198 L60,175 L56,95 Z" fill="#fde6d8" stroke="#d6b49c" stroke-width="2"/>' +
     '<line x1="56" y1="95" x2="94" y2="95" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5"/>' +
@@ -336,3 +344,211 @@ var STAGE2_PLANS = [
 ];
 
 var exTimer = null;
+var exState = { running: false, phase: "idle", secLeft: 0, rep: 0 };
+
+function stopExercise() {
+  if (exTimer) { clearInterval(exTimer); exTimer = null; }
+  exState = { running: false, phase: "idle", secLeft: 0, rep: 0 };
+}
+
+function selectStage2Plan(k) {
+  stopExercise();
+  state.s2Key = k;
+  render();
+}
+
+function toggleExercise() {
+  if (exState.running) {
+    stopExercise();
+    render();
+    return;
+  }
+  var plan = STAGE2_PLANS.find(function(p) { return p.k === state.s2Key; }) || STAGE2_PLANS[0];
+  exState = { running: true, phase: "hold", secLeft: plan.holdSec, rep: 1 };
+  speakFallback("開始練習，" + plan.holdVoice);
+  render();
+
+  exTimer = setInterval(function() {
+    exState.secLeft--;
+    if (exState.secLeft <= 0) {
+      if (exState.phase === "hold") {
+        exState.phase = "rest";
+        exState.secLeft = plan.restSec;
+        speakFallback(plan.restVoice);
+      } else {
+        if (exState.rep >= plan.targetReps) {
+          stopExercise();
+          speakFallback("太棒了！您已經完成一回合十次的練習囉！");
+          alert("🎉 恭喜完成一回合（" + plan.targetReps + " 次）居家廔管運動！");
+          render();
+          return;
+        }
+        exState.rep++;
+        exState.phase = "hold";
+        exState.secLeft = plan.holdSec;
+        speakFallback("第" + exState.rep + "次，" + plan.holdVoice);
+      }
+    }
+    render();
+  }, 1000);
+}
+
+function buildStage2Extras() {
+  if (!state.s2Key) {
+    if (state.selectedType === "AVF_F") state.s2Key = "AVF_F";
+    else if (state.selectedType === "AVF_U") state.s2Key = "AVF_U";
+    else if (state.selectedType && state.selectedType.indexOf("AVG_F") === 0) state.s2Key = "AVG_F";
+    else if (state.selectedType && state.selectedType.indexOf("AVG_U") === 0) state.s2Key = "AVG_U";
+    else state.s2Key = "AVF_F";
+  }
+
+  var plan = STAGE2_PLANS.find(function(p) { return p.k === state.s2Key; }) || STAGE2_PLANS[0];
+  var isAvg = plan.k.indexOf("AVG") === 0;
+  var accent = isAvg ? "#ea580c" : "#0284c7";
+  var bgTint = isAvg ? "#fff7ed" : "#eff6ff";
+
+  var html = '<div class="sec-title">1. 點選您的廔管類型與位置</div><div class="grid2" style="margin-bottom:14px;">';
+  STAGE2_PLANS.forEach(function(p) {
+    var isSel = (p.k === plan.k);
+    var pAvg = p.k.indexOf("AVG") === 0;
+    html += '<button class="pick" style="border:' + (isSel ? '2px solid ' + (pAvg ? '#ea580c' : '#0284c7') : '2px solid #cbd5e1') + ';background:' + (isSel ? (pAvg ? '#fff7ed' : '#eff6ff') : '#f8fafc') + ';" onclick="selectStage2Plan(\'' + p.k + '\')">' +
+      '<small style="color:' + (pAvg ? '#c2410c' : '#0369a1') + ';">' + p.badge + '</small>' +
+      '<span style="font-size:15px;margin-top:4px;">' + p.name + '</span>' +
+    '</button>';
+  });
+  html += '</div>';
+
+  var circleColor = !exState.running ? "#94a3b8" : (exState.phase === "hold" ? "#dc2626" : "#059669");
+  var circleScale = (exState.running && exState.phase === "hold") ? "scale(1.08)" : "scale(0.95)";
+  var statusTitle = !exState.running ? "準備好了嗎？點擊下方按鈕跟著畫面節拍做" : (exState.phase === "hold" ? plan.holdText : plan.restText);
+
+  html += '<div style="background:' + bgTint + ';border:2px solid ' + accent + ';border-radius:12px;padding:16px;text-align:center;">' +
+    '<div style="font-weight:bold;font-size:17px;color:' + accent + ';margin-bottom:6px;">' + plan.badge + '｜' + plan.name + '</div>' +
+    '<p style="font-size:15px;margin:0 0 12px;color:#334155;">' + plan.desc + '</p>' +
+    '<img src="' + plan.img + '" style="max-height:180px;object-fit:contain;background:#fff;padding:6px;margin-bottom:12px;" onerror="this.style.display=\'none\'">' +
+    '<div style="width:150px;height:150px;border-radius:50%;background:' + circleColor + ';color:#fff;margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.4s;transform:' + circleScale + ';box-shadow:0 4px 12px #0002;">' +
+      '<div style="font-size:15px;font-weight:bold;">' + (exState.running ? (exState.phase === "hold" ? "用力／維持" : "放鬆／活動") : "節拍引導") + '</div>' +
+      '<div style="font-size:38px;font-weight:bold;line-height:1.1;">' + (exState.running ? exState.secLeft + "秒" : "GO") + '</div>' +
+      '<div style="font-size:13px;">' + (exState.running ? "第 " + exState.rep + " / " + plan.targetReps + " 次" : "每回 10 次") + '</div>' +
+    '</div>' +
+    '<div style="font-size:18px;font-weight:bold;color:#0f172a;margin:10px 0;">' + statusTitle + '</div>' +
+    '<button class="next" style="background:' + (exState.running ? "#dc2626" : "#059669") + ';" onclick="toggleExercise()">' +
+      (exState.running ? "⏹️ 停止運動計時" : "▶️ 開始跟著畫面做（語音＋倒數）") +
+    '</button>' +
+  '</div>';
+
+  return html;
+}
+
+function selectType(k) {
+  state.selectedType = k;
+  state.s2Key = "";
+  var found = TYPES.find(function(t) { return t.k === k; });
+  var banner = document.getElementById("tip-banner");
+  if (found) {
+    banner.textContent = found.tip;
+    banner.style.display = "block";
+  }
+  render();
+}
+
+function renderNav() {
+  var nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  STAGES.forEach(function(st, idx) {
+    var btn = document.createElement("button");
+    btn.className = "tab" + (state.stageIdx === idx ? " active" : "");
+    btn.textContent = st.tab;
+    btn.onclick = function() {
+      stopExercise();
+      state.stageIdx = idx;
+      render();
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function checkAns(qIdx, optIdx) {
+  var st = STAGES[state.stageIdx];
+  var qObj = st.quiz[qIdx];
+  var expEl = document.getElementById("exp-" + qIdx);
+  var isCorrect = (optIdx === qObj.ans);
+
+  expEl.style.display = "block";
+  if (isCorrect) {
+    expEl.className = "exp ok";
+    expEl.innerHTML = "🎉 " + qObj.praise;
+    playVoice(qObj.mp3Ok, qObj.praise, lastLang);
+  } else {
+    expEl.className = "exp no";
+    expEl.innerHTML = "💡 " + qObj.explain;
+    playVoice(qObj.mp3No, qObj.explain, lastLang);
+  }
+}
+
+function render() {
+  renderNav();
+  var st = STAGES[state.stageIdx];
+  var app = document.getElementById("app");
+
+  var html = '<div class="card">' +
+    '<h3 style="margin-top:0;color:#0f172a;">' + st.title + '</h3>' +
+    '<div style="margin-bottom:10px;">' +
+      '<button onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'zh\')">🔊 國語語音</button>' +
+      '<button class="tw" onclick="playVoice(\'' + (st.mp3 || '') + '\', \'' + st.text.replace(/'/g, "\\'") + '\', \'tw\')">🔊 台語語音</button>' +
+    '</div>' +
+    '<p style="font-size:17px;line-height:1.6;">' + st.text + '</p>';
+
+  if (st.img) {
+    html += '<img src="' + st.img + '" alt="' + st.title + '" onerror="this.style.display=\'none\'">';
+  }
+  if (st.isIntro) {
+    html += buildIntroExtras();
+  }
+  if (st.isStage1) {
+    html += buildStage1Extras();
+  }
+  if (st.isStage2) {
+    html += buildStage2Extras();
+  }
+  html += '</div>';
+
+  if (st.quiz && st.quiz.length > 0) {
+    html += '<div class="card"><h3 style="margin-top:0;color:#0369a1;">' + st.quizTitle + '</h3>';
+    st.quiz.forEach(function(qObj, qIdx) {
+      html += '<div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">' +
+        '<p style="font-weight:bold;font-size:17px;margin-bottom:8px;">Q' + (qIdx + 1) + '：' + qObj.q + '</p>' +
+        '<div style="margin-bottom:8px;">' +
+          '<button style="font-size:14px;padding:6px 10px;" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'zh\')">🔊 聽題目(國)</button>' +
+          '<button class="tw" style="font-size:14px;padding:6px 10px;" onclick="playVoice(\'' + (qObj.mp3Q || '') + '\', \'' + qObj.q.replace(/'/g, "\\'") + '\', \'tw\')">🔊 聽題目(台)</button>' +
+        '</div>';
+
+      qObj.opts.forEach(function(optText, optIdx) {
+        html += '<button class="opt" onclick="checkAns(' + qIdx + ',' + optIdx + ')">' + (optIdx + 1) + '. ' + optText + '</button>';
+      });
+
+      html += '<div id="exp-' + qIdx + '" class="exp"></div></div>';
+    });
+    html += '</div>';
+  }
+
+  if (state.stageIdx < STAGES.length - 1) {
+    html += '<button class="next" onclick="stopExercise();state.stageIdx++;render();window.scrollTo(0,0);">前往下一階段 ➡️</button>';
+  } else {
+    html += '<button class="next" style="background:#0284c7;" onclick="stopExercise();state.stageIdx=0;render();window.scrollTo(0,0);">🔄 回到入門篇重新複習</button>';
+  }
+
+  app.innerHTML = html;
+
+  document.querySelectorAll(".slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 110);
+  });
+  document.querySelectorAll(".pick-slot").forEach(function(el) {
+    mountDiagram(el, el.getAttribute("data-k"), el.getAttribute("data-f"), 75);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
