@@ -41,7 +41,6 @@ footer{font-size:13px;color:#64748b;text-align:center;margin-top:24px;line-heigh
 This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
 </footer>
 <script>
-function T(s){return s.replace(/\[/g,"\x3c").replace(/\]/g,"\x3e");}
 var STAGES=[
 {id:0,tab:"📘 入門篇",title:"📘 入門篇：認識洗腎生命線",text:"洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",mp3:"audio/s0_intro.mp3",isIntro:true,quizTitle:"📝 入門隨堂測驗",quiz:[
 {q:"植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",opts:["自體廔管（AVF）","人工血管（AVG）","臨時導管"],ans:1,praise:"答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",explain:"正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",mp3Q:"audio/s0_q1.mp3",mp3Ok:"audio/s0_ok1.mp3",mp3No:"audio/s0_no1.mp3"},
@@ -78,6 +77,28 @@ var pid=new URLSearchParams(location.search).get("id")||"AVF-2026-001";
 var au=null,lastLang="zh",state={stageIdx:0,selectedType:"",uDir:"",s2Key:""};
 var woundState={imgData:"",checks:{},resultHtml:""},bruitAudio=null;
 
+function el(tag,attrs,children){
+  var node=document.createElement(tag);
+  if(attrs){
+    for(var k in attrs){
+      if(k==="style")node.style.cssText=attrs[k];
+      else if(k==="class")node.className=attrs[k];
+      else if(k==="html")node.innerHTML=attrs[k];
+      else if(k.indexOf("on")===0)node[k]=attrs[k];
+      else node.setAttribute(k,attrs[k]);
+    }
+  }
+  if(children){
+    if(!Array.isArray(children))children=[children];
+    children.forEach(function(c){
+      if(c===null||c===undefined||c===false)return;
+      if(typeof c==="string"||typeof c==="number")node.appendChild(document.createTextNode(c));
+      else node.appendChild(c);
+    });
+  }
+  return node;
+}
+
 function playVoice(mp3Path,fallbackText,lang){
   lastLang=lang||"zh";if(au){au.pause();au=null;}if("speechSynthesis" in window){window.speechSynthesis.cancel();}
   var targetMp3=(lang==="tw"&&mp3Path)?mp3Path.replace(".mp3","_tw.mp3"):mp3Path;
@@ -91,22 +112,38 @@ function playBruitSound(type){
   var statusEl=document.getElementById("bruit-status");
   bruitAudio=new Audio(file);
   bruitAudio.play().then(function(){
-    if(statusEl){statusEl.innerHTML=T((type==="normal")?"🔊 正在播放：[b]正常連續「咻—咻—」血流聲[/b]（像火車行進或風吹過）":"⚠️ 正在播放：[b]異常高頻尖銳聲／微弱斷續聲[/b]（代表血管可能狹窄或阻塞！）");}
+    if(statusEl){
+      statusEl.innerHTML="";
+      statusEl.appendChild(document.createTextNode(type==="normal"?"🔊 正在播放：":"⚠️ 正在播放："));
+      statusEl.appendChild(el("b",null,type==="normal"?"正常連續「咻—咻—」血流聲":"異常高頻尖銳聲／微弱斷續聲"));
+      statusEl.appendChild(document.createTextNode(type==="normal"?"（像火車行進或風吹過）":"（代表血管可能狹窄或阻塞！）"));
+    }
   }).catch(function(){
-    if(statusEl){statusEl.innerHTML=T("📁 尚未偵測到 [b]"+file+"[/b]（已預留音檔位置，放入後即可播放真實聽診聲）");}
+    if(statusEl){
+      statusEl.innerHTML="";
+      statusEl.appendChild(document.createTextNode("📁 尚未偵測到 "));
+      statusEl.appendChild(el("b",null,file));
+      statusEl.appendChild(document.createTextNode("（已預留音檔位置，放入後即可播放真實聽診聲）"));
+    }
     speakFallback((type==="normal")?"正常廔管聽起來會有連續、低沉、規律的咻咻聲。":"異常廔管聽起來會變得很尖銳、高頻吹哨聲，或是完全聽不到聲音，這時要立刻就醫。");
   });
 }
 
-function armSVG(k,h){
+function createSVG(tag,attrs,children){
+  var node=document.createElementNS("http://w3.org",tag);
+  if(attrs)for(var k in attrs)node.setAttribute(k,attrs[k]);
+  if(children)children.forEach(function(c){if(c)node.appendChild(c);});
+  return node;
+}
+
+function buildArmSVG(k,h){
   var uid=k+"_"+Math.floor(Math.random()*100000);
-  var base='[defs][linearGradient id="skin3d_'+uid+'" x1="0%" y1="0%" x2="100%" y2="0%"][stop offset="0%" stop-color="#e2b49a"/][stop offset="35%" stop-color="#fde6d8"/][stop offset="75%" stop-color="#f5cbb7"/][stop offset="100%" stop-color="#cfa087"/][/linearGradient][/defs]'+
-  '[rect x="6" y="4" width="128" height="222" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/]'+
-  '[path d="M46,10 C44,45 48,75 50,95 C47,125 49,155 54,178 L46,195 C44,200 49,203 52,199 L58,188 L57,212 C57,216 62,216 63,212 L65,190 L67,215 C67,219 72,219 73,215 L74,190 L77,212 C78,216 82,215 82,211 L81,188 L85,204 C86,207 90,206 89,202 L84,176 C90,152 93,125 90,95 C93,75 96,45 94,10 Z" fill="url(#skin3d_'+uid+')" stroke="#b88972" stroke-width="1.8"/]'+
-  '[path d="M50,95 Q70,101 90,95" stroke="#0284c7" stroke-dasharray="3,2" stroke-width="1.5" fill="none"/]'+
-  '[rect x="94" y="87" width="32" height="16" rx="4" fill="#0284c7" opacity="0.9"/][text x="110" y="98" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle"]手肘[/text]'+
-  '[path d="M62,14 L62,172" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" fill="none"/][path d="M78,14 L78,172" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" fill="none"/]';
-  var map={
-    AVF_F:'[path d="M62,164 Q70,164 78,158" stroke="#8b5cf6" stroke-width="4.5" fill="none"/][path d="M78,100 L78,158" stroke="#2563eb" stroke-width="6" stroke-linecap="round" fill="none"/][circle cx="70" cy="162" r="5" fill="#facc15" stroke="#b45309" stroke-width="1.5" class="ai-pulse"/]',
-    AVF_U:'[path d="M62,84 Q70,84 78,77" stroke="#8b5cf6" stroke-width="4.5" fill="none"/][path d="M78,16 L78,77" stroke="#2563eb" stroke-width="6" stroke-linecap="round" fill="none"/][circle cx="70" cy="82" r="5" fill="#facc15" stroke="#b45309" stroke-width="1.5" class="ai-pulse"/]',
-    AVG_FS:'[path d="M62,164 L78,105" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/][path d="M62,164 L78,105" stroke="#ffffff" stroke-width="4" stroke-dasharray="4,2.5" stroke-linecap="round"/]',
+  var grad=createSVG("linearGradient",{id:"s3d_"+uid,x1:"0%",y1:"0%",x2:"100%",y2:"0%"},[
+    createSVG("stop",{offset:"0%","stop-color":"#e2b49a"}),
+    createSVG("stop",{offset:"35%","stop-color":"#fde6d8"}),
+    createSVG("stop",{offset:"75%","stop-color":"#f5cbb7"}),
+    createSVG("stop",{offset:"100%","stop-color":"#cfa087"})
+  ]);
+  var items=[
+    createSVG("defs",null,[grad]),
+    createSVG("rect",{x:"6",y:"4",width:"128",height:"222",rx:"14",fill:"#f0f9ff",stroke:"#bae6fd","stroke-width":"1.2"}),
