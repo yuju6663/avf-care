@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廔管全期居家照護網｜AI數字人影音互動版</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:600px;margin:auto;padding:16px;background:#f8fafc;color:#1e293b}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:16px}
+.tab{padding:10px 6px;border:2px solid #0284c7;border-radius:10px;background:#fff;color:#0284c7;font-size:14px;font-weight:bold;cursor:pointer;line-height:1.3}
+.tab.active{background:#0284c7;color:#fff}
+.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+button{padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:16px;cursor:pointer;margin:4px 2px}
+.tw{background:#059669}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#0f172a;margin:8px 0;font-size:17px;line-height:1.5;border:1px solid #e2e8f0}
+.opt:hover{background:#e2e8f0}
+.exp{padding:14px;border-radius:8px;margin-top:10px;display:none;line-height:1.6}
+.ok{background:#ecfdf5;border-left:5px solid #10b981;color:#065f46}
+.no{background:#fffbeb;border-left:5px solid #f59e0b;color:#92400e}
+img{width:100%;border-radius:8px;margin:8px 0}
+.sec-title{font-weight:bold;color:#0369a1;margin:18px 0 10px;padding-left:8px;border-left:4px solid #0284c7;font-size:17px}
+.legend{display:flex;gap:12px;font-size:13px;background:#f1f5f9;padding:6px 10px;border-radius:6px;margin:10px 0;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.pick{background:#f8fafc;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;font-weight:bold;font-size:14px;margin:0;width:100%}
+.pick.selected{border-color:#059669;background:#ecfdf5;color:#065f46}
+.tip{margin-bottom:16px;padding:12px;border-radius:8px;background:#eff6ff;color:#1e40af;font-weight:bold;display:none;line-height:1.5;border-left:5px solid #0284c7}
+.next{width:100%;padding:14px;background:#0f766e;font-size:18px;font-weight:bold;margin-top:8px}
+footer{font-size:13px;color:#64748b;text-align:center;margin-top:24px;line-height:1.6}
+@keyframes pulseFlow{0%,100%{r:4.5;opacity:0.9}50%{r:7.5;opacity:0.35}}
+.ai-pulse{animation:pulseFlow 1.4s infinite ease-in-out}
+</style>
+</head>
+<body>
+<h2>🏥 廔管全期居家照護網</h2>
+<div id="nav" class="nav"></div>
+<div id="tip-banner" class="tip"></div>
+<div id="app"></div>
+<footer>
+⚠️ 本網頁僅供居家衛教參考，無背景自動鬧鐘提醒功能，若身體不適或傷口異常請立即聯繫洗腎室或就醫。<br>
+This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+</footer>
+<script>
+var STAGES=[
+{id:0,tab:"📘 入門篇",title:"📘 入門篇：認識洗腎生命線",text:"洗腎通路分為「自體廔管（AVF）」與「人工血管（AVG）」，依個人血管條件，會建立在「前臂」或「上臂」不同位置。",isIntro:true,quizTitle:"📝 入門隨堂測驗",quiz:[
+{q:"植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",opts:["自體廔管（AVF）","人工血管（AVG）","臨時導管"],ans:1,praise:"答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",explain:"正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。"},
+{q:"如果是「U 型人工血管」，哪一個部位絕對不可以打針？",opts:["兩側的直線段","U 型轉彎處","任何地方都可以"],ans:1,praise:"答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",explain:"正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動也要摸兩側的直線段喔！"}
+]},
+{id:1,tab:"🩹 第 1 階段",title:"第 1 階段：術後未拆線保護與傷口拍照檢視",text:"手術後前兩週傷口尚未拆線，請保持紗布乾燥清潔，休息時用枕頭將開刀手臂墊高於心臟。每日換藥時，可使用下方功能拍下傷口進行感染自我評估，並每日檢查廔管的「觸」與「聽」：",isStage1:true,quizTitle:"📝 第 1 階段測驗",quiz:[
+{q:"術後尚未拆線前，若洗澡弄濕傷口紗布該怎麼辦？",opts:["用吹風機吹乾","立即無菌換藥並保持乾燥","貼上膠帶蓋住"],ans:1,praise:"太棒了！潮濕的紗布容易滋生細菌，一旦弄濕立即無菌換藥並保持乾燥，就能有效預防傷口感染。",explain:"正確答案是第 2 個：立即無菌換藥並保持乾燥。用吹風機吹或貼膠帶蓋住都會讓細菌留在裡面喔！"},
+{q:"剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",opts:["休息時用枕頭墊高於心臟","立刻拿啞鈴運動","用熱毛巾熱敷傷口"],ans:0,praise:"答對了！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流消腫！",explain:"正確答案是第 1 個：休息時用枕頭墊高於心臟。還沒拆線前千萬不可以熱敷或提重物喔！"}
+]},
+{id:2,tab:"💪 第 2 階段",title:"第 2 階段：拆線後互動運動教練",text:"傷口拆線癒合後，請先選擇您的廔管類型，再點擊「▶️ 開始跟著畫面做」，跟著 AI 數字人示範影片與語音節拍一起練習：",isStage2:true,quizTitle:"📝 第 2 階段測驗",quiz:[
+{q:"關於「人工血管（AVG）」拆線後的運動，下列哪項觀念最正確？",opts:["每天用力握硬球訓練","不需用力握硬球，以五指自然張合與關節溫和活動為主","完全不能動整支手臂"],ans:1,praise:"答對了！人工血管不需用力握硬球，只要五指自然張合、手腕或手肘溫和活動幫助消腫即可！",explain:"正確答案是第 2 個！人工血管本身已經有足夠管徑，過度用力握硬球反而容易拉扯縫合處喔！"},
+{q:"如果是「上臂自體廔管（AVF）」，除了握軟球外，加入哪種動作更能刺激上臂血管擴張？",opts:["空手手肘彎舉（二頭肌屈伸）與上臂輕度夾緊內收","拿重物做舉重訓練","用力按摩開刀傷口"],ans:0,praise:"太棒了！空手做二頭肌手肘彎舉與上臂輕度內收加壓，能直接帶動上臂深處的靜脈擴張！",explain:"正確答案是第 1 個：空手手肘彎舉與上臂輕度夾緊內收。記得不可拿重物喔！"}
+]}
+];
+
+var TYPES=[
+{k:"AVF_F",name:"前臂自體 (AVF)",tip:"✅ 已選【前臂自體廔管】：未拆線前請保護手腕傷口乾燥，拆線後再開始握球運動。"},
+{k:"AVF_U",name:"上臂自體 (AVF)",tip:"✅ 已選【上臂自體廔管】：休息時請墊高整支手臂消腫，衣袖勿過緊壓迫手肘上方。"},
+{k:"AVG_FS",name:"前臂人工－直型",tip:"✅ 已選【前臂直型人工血管】：約 2～4 週可用，每日請輕摸前臂直線段確認震動感。"},
+{k:"AVG_FU",name:"前臂人工－U 型",tip:"✅ 已選【前臂 U 型人工血管】：手腕處 U 型轉彎不可打針，摸震動要摸兩側直線段。"},
+{k:"AVG_US",name:"上臂人工－直型",tip:"✅ 已選【上臂直型人工血管】：上臂不可量血壓或提重物，每日輕摸確認血流震動。"},
+{k:"AVG_UU",name:"上臂人工－U 型",tip:"✅ 已選【上臂 U 型人工血管】：手肘上方 U 型轉彎處不可打針，請摸兩側直線確認震動。"},
+{k:"UNKNOWN",name:"我還不確定",tip:"✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。"}
+];
+
+var pid="AVF-2026-001",lastLang="zh",state={stageIdx:0,selectedType:"",s2Key:""};
+var woundState={imgData:"",checks:{},resultHtml:""};
+var bruitAudio=null;
+var STAGE2_PLANS=[
+{k:"AVF_F",badge:"🔵 自體廔管 (AVF)",name:"前臂自體（手腕處）",video:"videos/avf_forearm.mp4",desc:"握軟球運動（握緊 5 秒、放鬆）＋ 手腕屈伸 ＋ 手指逐一對捏",holdSec:5,restSec:3,targetReps:10,holdText:"✊ 用力握緊軟球！",restText:"🖐️ 慢慢放鬆，活動手腕",holdVoice:"用力握緊軟球，五、四、三、二、一",restVoice:"放鬆休息，手腕輕輕上下活動"},
+{k:"AVF_U",badge:"🔵 自體廔管 (AVF)",name:"上臂自體（手肘上方）",video:"videos/avf_upper.mp4",desc:"空手手肘彎舉（二頭肌）＋ 上臂夾緊內收 ＋ 搭配握軟球",holdSec:5,restSec:3,targetReps:10,holdText:"💪 手肘彎舉＋上臂內收握球！",restText:"😮‍💨 手臂放下放鬆，深呼吸",holdVoice:"手肘彎起來，上臂夾緊握球，五、四、三、二、一",restVoice:"手臂放下，完全放鬆"},
+{k:"AVG_F",badge:"🟠 人工血管 (AVG)",name:"前臂人工血管",video:"videos/avg_forearm.mp4",desc:"五指自然張合（不握硬球）＋ 手腕輕柔畫圓 ＋ 前臂墊高",holdSec:4,restSec:3,targetReps:10,holdText:"🖐️ 五指自然張開伸展！",restText:"✊ 輕輕合起，手腕溫和畫圓",holdVoice:"五根手指自然張開伸展，四、三、二、一",restVoice:"手指輕輕合起，手腕慢慢畫圓"},
+{k:"AVG_U",badge:"🟠 人工血管 (AVG)",name:"上臂人工血管",video:"videos/avg_upper.mp4",desc:"手肘溫和屈伸 ＋ 肩膀聳肩畫圓防僵硬 ＋ 手指輕鬆抓放",holdSec:4,restSec:3,targetReps:10,holdText:"🙆 手肘溫和彎曲＋五指張開！",restText:"🔄 手肘伸直，肩膀向後畫圓放鬆",holdVoice:"手肘輕輕彎曲，手指張開，四、三、二、一",restVoice:"手肘伸直，肩膀輕鬆向後畫圓"}
+];
+var exTimer=null,exState={running:false,phase:"idle",secLeft:0,rep:0};
+
+function playVoice(t,l){
+  lastLang=l||"zh";
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+    if(t){var u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=0.9;window.speechSynthesis.speak(u);}
+  }
+}
+function speakFallback(t){playVoice(t,lastLang);}
+
+function playBruitSound(type){
+  if(bruitAudio){bruitAudio.pause();bruitAudio=null;}
+  var file=(type==="normal")?"audio/bruit_normal.mp3":"audio/bruit_abnormal.mp3";
+  var statusEl=document.getElementById("bruit-status");
+  bruitAudio=new Audio(file);
+  bruitAudio.play().then(function(){
+    if(statusEl){
+      statusEl.innerHTML=(type==="normal")
+        ?"🔊 正在播放：<b>正常連續「咻—咻—」血流聲</b>（像火車行進或風吹過）"
+        :"⚠️ 正在播放：<b>異常高頻尖銳聲／微弱斷續聲</b>（代表血管可能狹窄或阻塞！）";
+    }
+  }).catch(function(){
+    if(statusEl){
+      statusEl.innerHTML="📁 尚未偵測到 <b>"+file+"</b>（已預留音檔位置，放入後即可播放真實聽診聲）";
+    }
+    var msg=(type==="normal")
+      ?"正常廔管聽起來會有連續、低沉、規律的咻咻聲。"
+      :"異常廔管聽起來會變得很尖銳、高頻吹哨聲，或是完全聽不到聲音，這時要立刻就醫。";
+    speakFallback(msg);
+  });
+}
+
+function armSVG(k,h){
+  var uid=k+"_"+Math.floor(Math.random()*100000);
+  var base='<defs><linearGradient id="skin3d_'+uid+'" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e2b49a"/><stop offset="35%" stop-color="#fde6d8"/><stop offset="75%" stop-color="#f5cbb7"/><stop offset="100%" stop-color="#cfa087"/></linearGradient></defs>'+
+  '<rect x="6" y="4" width="128" height="222" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>'+
+  '<path d="M46,10 C44,45 48,75 50,95 C47,125 49,155 54,178 L46,195 C44,200 49,203 52,199 L58,188 L57,212 C57,216 62,216 63,212 L65,190 L67,215 C67,219 72,219 73,215 L74,190 L77,212 C78,216 82,215 82,211 L81,188 L85,204 C86,207 90,206 89,202 L84,176 C90,152 93,125 90,95 C93,75 96,45 94,10 Z" fill="url(#skin3d_'+uid+')" stroke="#b88972" stroke-width="1.8"/>'+
+  '<path d="M50,95 Q70,101 90,95" stroke="#0284c7" stroke-dasharray="3,2" stroke-width="1.5" fill="none"/>'+
+  '<rect x="94" y="87" width="32" height="16" rx="4" fill="#0284c7" opacity="0.9"/><text x="110" y="98" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">手肘</text>'+
+  '<path d="M62,14 L62,172" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M78,14 L78,172" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+  var map={
+    AVF_F:'<path d="M62,164 Q70,164 78,158" stroke="#8b5cf6" stroke-width="4.5" fill="none"/><path d="M78,100 L78,158" stroke="#2563eb" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="70" cy="162" r="5" fill="#facc15" stroke="#b45309" stroke-width="1.5" class="ai-pulse"/>',
+    AVF_U:'<path d="M62,84 Q70,84 78,77" stroke="#8b5cf6" stroke-width="4.5" fill="none"/><path d="M78,16 L78,77" stroke="#2563eb" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="70" cy="82" r="5" fill="#facc15" stroke="#b45309" stroke-width="1.5" class="ai-pulse"/>',
+    AVG_FS:'<path d="M62,164 L78,105" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><path d="M62,164 L78,105" stroke="#ffffff" stroke-width="4" stroke-dasharray="4,2.5" stroke-linecap="round"/>',
+    AVG_FU:'<path d="M62,105 L62,158 Q70,173 78,158 L78,105" stroke="#334155" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M62,105 L62,158 Q70,173 78,158 L78,105" stroke="#ffffff" stroke-width="4" stroke-dasharray="4,2.5" fill="none" stroke-linecap="round"/>',
+    AVG_US:'<path d="M62,84 L78,22" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><path d="M62,84 L78,22" stroke="#ffffff" stroke-width="4" stroke-dasharray="4,2.5" stroke-linecap="round"/>',
