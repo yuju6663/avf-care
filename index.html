@@ -8,7 +8,6 @@
     :root {
       --primary-dark: #163a5f;
       --primary: #0284c7;
-      --primary-light: #e0f2fe;
       --teal: #0d9488;
       --purple: #6d28d9;
       --purple-light: #ede9fe;
@@ -33,7 +32,6 @@
 
     .container { max-width: 760px; margin: 0 auto; padding: 14px; }
 
-    /* 頂部主視覺標題 */
     header {
       background: linear-gradient(135deg, var(--primary-dark), #1e4e8c);
       color: #fff;
@@ -45,7 +43,6 @@
     header h1 { font-size: 1.4rem; margin-bottom: 4px; letter-spacing: 0.5px; }
     header p { font-size: 0.9rem; opacity: 0.92; }
 
-    /* 四階段導覽分頁 */
     .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
     .tab {
       padding: 10px 4px;
@@ -66,7 +63,6 @@
       box-shadow: 0 3px 8px rgba(22, 58, 95, 0.2);
     }
 
-    /* 卡片與斜角深藍標籤 */
     .section-card {
       background: var(--card);
       border-radius: 16px;
@@ -99,7 +95,6 @@
       cursor: pointer;
       margin: 4px 2px;
       font-weight: 700;
-      transition: opacity 0.2s;
     }
     button:active { opacity: 0.85; }
     .tw { background: #059669; }
@@ -119,7 +114,7 @@
     .legend { display: flex; gap: 12px; font-size: 13px; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; margin: 10px 0; flex-wrap: wrap; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-    .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
 
     .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; }
     .pick {
@@ -133,7 +128,6 @@
     .u-btn { background: #fff; color: #5b21b6; border: 2px solid #c4b5fd; border-radius: 10px; padding: 10px; width: 100%; font-weight: 700; text-align: center; }
     .u-btn.selected { background: var(--purple); color: #fff; border-color: var(--purple); }
 
-    /* 核心原則四宮格 */
     .principle-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; text-align: center; }
     .principle-item.warn { background: var(--danger-bg); border-color: var(--danger-border); }
     .principle-icon { font-size: 1.8rem; margin-bottom: 4px; display: block; }
@@ -141,8 +135,7 @@
     .principle-item.warn strong { color: var(--danger); }
     .principle-item span { font-size: 0.82rem; color: var(--muted); display: block; }
 
-    /* 互動式計時器樣式 */
-    .timer-box { background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); border: 2px solid #bae6fd; }
+    .timer-box { background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); border: 2px solid #bae6fd; border-radius: 16px; padding: 16px; margin: 14px 0; }
     .timer-box.avg-timer { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border-color: #ddd6fe; }
 
     .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
@@ -151,7 +144,6 @@
       cursor: pointer; font-size: 0.92rem; font-weight: 700; color: var(--muted); text-align: center; margin: 0;
     }
     .mode-btn.active { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
-    .mode-btn.avg-active { border-color: var(--purple); background: var(--purple); color: #fff; }
     .mode-btn small { display: block; font-weight: 400; font-size: 0.78rem; margin-top: 2px; opacity: 0.92; }
 
     .timing-info {
@@ -204,7 +196,6 @@
     .btn-reset { background: #e2e8f0; color: var(--text); }
     .btn-sound { background: #fff; border: 1px solid #cbd5e1; color: var(--muted); }
 
-    /* 圖文與步驟排版 */
     .stage1-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: center; }
     @media (max-width: 640px) { .stage1-layout { grid-template-columns: 1fr; } }
 
@@ -218,7 +209,6 @@
       width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff;
       display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; margin-top: 2px;
     }
-    .step-num.purple { background: var(--purple); }
 
     .timing-badge {
       background: #fef3c7; border-left: 4px solid #f59e0b; padding: 10px 14px;
@@ -230,10 +220,7 @@
     .iso-card h4 { color: var(--primary-dark); margin: 6px 0 4px; font-size: 0.98rem; }
     .iso-card p { font-size: 0.84rem; color: var(--muted); }
 
-    .gentle-principle-box {
-      margin-top: 14px; background: #f0fdf4; border: 1.5px solid #86efac;
-      border-radius: 12px; padding: 14px; color: #166534;
-    }
+    .gentle-principle-box { margin-top: 14px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 14px; color: #166534; }
     .gentle-principle-box strong { display: block; font-size: 0.98rem; margin-bottom: 6px; color: #14532d; }
     .gentle-principle-box ul { padding-left: 20px; font-size: 0.9rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 14px; }
 
@@ -246,14 +233,8 @@
     .highlight-card.avg-hl { background: #f5f3ff; border-color: #8b5cf6; }
     .warn-hl { background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 10px 12px; margin-top: 8px; color: #92400e; font-weight: 600; }
 
-    .alert-box {
-      background: var(--danger-bg); border: 1.5px solid var(--danger-border);
-      border-left: 6px solid var(--danger); border-radius: 12px; padding: 14px; margin-top: 12px; color: #7f1d1d;
-    }
-    .normal-box {
-      background: #ecfdf5; border: 1px solid #a7f3d0;
-      border-left: 5px solid #059669; border-radius: 10px; padding: 12px; margin-top: 10px; color: #064e3b;
-    }
+    .alert-box { background: var(--danger-bg); border: 1.5px solid var(--danger-border); border-left: 6px solid var(--danger); border-radius: 12px; padding: 14px; margin-top: 12px; color: #7f1d1d; }
+    .normal-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; border-radius: 10px; padding: 12px; margin-top: 10px; color: #064e3b; }
 
     .audio-slot { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 12px; margin-top: 10px; }
     .audio-slot.warn-slot { border-color: #fca5a5; background: #fff5f5; }
@@ -264,10 +245,7 @@
     .ban-title { font-weight: 800; color: #b91c1c; font-size: 0.95rem; display: block; margin-bottom: 4px; }
     .ban-desc { font-size: 0.84rem; color: #334155; line-height: 1.45; }
 
-    .opt {
-      display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a;
-      margin: 8px 0; font-size: 0.98rem; line-height: 1.5; border: 1.5px solid #cbd5e1; font-weight: 600;
-    }
+    .opt { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #0f172a; margin: 8px 0; font-size: 0.98rem; line-height: 1.5; border: 1.5px solid #cbd5e1; font-weight: 600; }
     .opt:hover { background: #e2e8f0; }
     .exp { padding: 12px 14px; border-radius: 10px; margin-top: 8px; display: none; line-height: 1.6; font-size: 0.95rem; }
     .ok { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
@@ -298,9 +276,6 @@
 </div>
 
 <script>
-// ==========================================
-// 📌 【資料設定區】
-// ==========================================
 var STAGES = [
   {
     id: 0,
@@ -311,22 +286,8 @@ var STAGES = [
     isIntro: true,
     quizTitle: "📝 入門隨堂測驗",
     quiz: [
-      {
-        q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？",
-        opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"],
-        ans: 1,
-        praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！",
-        explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。",
-        mp3Ok: "audio/s0_ok1.mp3", mp3No: "audio/s0_no1.mp3"
-      },
-      {
-        q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？",
-        opts: ["兩側的直線段", "U 型轉彎處", "任何地方都可以"],
-        ans: 1,
-        praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！",
-        explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動與聽診也要在兩側的直線段喔！",
-        mp3Ok: "audio/s0_ok2.mp3", mp3No: "audio/s0_no2.mp3"
-      }
+      { q: "植入「人造軟管」做成直型或 U 型來連接動靜脈，叫做什麼？", opts: ["自體廔管（AVF）", "人工血管（AVG）", "臨時導管"], ans: 1, praise: "答對了！用人造軟管連接動靜脈，就稱為「人工血管（AVG）」！", explain: "正確答案是第 2 個：人工血管（AVG）。用自己血管直接相接才叫自體廔管（AVF）。" },
+      { q: "如果是「U 型人工血管」，哪一個部位絕對不可以打針？", opts: ["兩側的直線段", "U 型轉彎處", "任何地方都可以"], ans: 1, praise: "答對了！U 型轉彎處血流轉折大，不可打針，要打在兩側直線段！", explain: "正確答案是第 2 個：U 型轉彎處。轉彎處不可打針，摸震動與聽診也要在兩側的直線段喔！" }
     ]
   },
   {
@@ -338,22 +299,8 @@ var STAGES = [
     isStage1: true,
     quizTitle: "📝 第 1 階段測驗",
     quiz: [
-      {
-        q: "配戴「聽診器」聽診廔管血流聲（Bruit）時，最容易戴錯的步驟是什麼？",
-        opts: ["耳管必須朝前傾斜（順著耳道方向），不可像一般耳機往後或垂直戴", "聽診頭要重重壓扁血管", "必須隔著厚外套聽"],
-        ans: 0,
-        praise: "完全正確！聽診器耳管要朝前傾斜順著耳道方向配戴，才能聽清楚低沉連續的「咻咻」血流聲！",
-        explain: "正確答案是第 1 個：聽診器不是一般耳機，耳管前端要朝前傾斜順著耳道方向配戴，聽診頭輕貼皮膚即可。",
-        mp3Ok: "audio/s1_ok1.mp3", mp3No: "audio/s1_no1.mp3"
-      },
-      {
-        q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？",
-        opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"],
-        ans: 0,
-        praise: "答對了！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流消腫！",
-        explain: "正確答案是第 1 個：休息時用枕頭墊高於心臟。還沒拆線前千萬不可以熱敷或提重物喔！",
-        mp3Ok: "audio/s1_ok2.mp3", mp3No: "audio/s1_no2.mp3"
-      }
+      { q: "配戴「聽診器」聽診廔管血流聲（Bruit）時，最容易戴錯的步驟是什麼？", opts: ["耳管必須朝前傾斜（順著耳道方向），不可像一般耳機往後或垂直戴", "聽診頭要重重壓扁血管", "必須隔著厚外套聽"], ans: 0, praise: "完全正確！聽診器耳管要朝前傾斜順著耳道方向配戴，才能聽清楚低沉連續的「咻咻」血流聲！", explain: "正確答案是第 1 個：聽診器不是一般耳機，耳管前端要朝前傾斜順著耳道方向配戴，聽診頭輕貼皮膚即可。" },
+      { q: "剛開完刀前幾天手術手臂腫脹，下列哪種做法最能消腫？", opts: ["休息時用枕頭墊高於心臟", "立刻拿啞鈴運動", "用熱毛巾熱敷傷口"], ans: 0, praise: "答對了！休息時用枕頭把開刀的手墊高於心臟，可以幫助血液回流消腫！", explain: "正確答案是第 1 個：休息時用枕頭墊高於心臟。還沒拆線前千萬不可以熱敷或提重物喔！" }
     ]
   },
   {
@@ -365,22 +312,8 @@ var STAGES = [
     isStage2: true,
     quizTitle: "📝 第 2 階段測驗",
     quiz: [
-      {
-        q: "關於「人工血管（AVG）」術後與拆線後的照護，下列哪項觀念最正確？",
-        opts: ["每天用力握硬球讓人工血管變粗", "不需要握球運動（管徑固定），應著重墊高患肢消腫與每小時輕微手指活動 5 分鐘", "整支手臂完全不能動"],
-        ans: 1,
-        praise: "答對了！人工血管是人造材質管徑固定，握球無法使其變粗，重點在於抬高患肢高於心臟與輕微手指活動消腫！",
-        explain: "正確答案是第 2 個！人工血管不需要握球運動，只要坐臥時枕頭墊高患肢、每小時輕輕張握手指 5 分鐘幫助回流即可。",
-        mp3Ok: "audio/s2_ok1.mp3", mp3No: "audio/s2_no1.mp3"
-      },
-      {
-        q: "如果是「自體動靜脈瘻管（AVF）」，每日等長握球運動的建議節奏為何？",
-        opts: ["用力握軟球 10 秒後放鬆，每次約 15 分鐘，每天 3～4 次", "每 1 秒快速用力猛捏 100 下", "舉重啞鈴越重越好"],
-        ans: 0,
-        praise: "太棒了！每日進行握球運動，用力握軟球 10 秒後放鬆，每次約 15 分鐘、每天 3～4 次，動作平順不求猛力！",
-        explain: "正確答案是第 1 個：用力握軟球 10 秒後放鬆，每次約 15 分鐘，每天 3～4 次。切記不是做健身，要溫和規律。",
-        mp3Ok: "audio/s2_ok2.mp3", mp3No: "audio/s2_no2.mp3"
-      }
+      { q: "關於「人工血管（AVG）」術後與拆線後的照護，下列哪項觀念最正確？", opts: ["每天用力握硬球讓人工血管變粗", "不需要握球運動（管徑固定），應著重墊高患肢消腫與每小時輕微手指活動 5 分鐘", "整支手臂完全不能動"], ans: 1, praise: "答對了！人工血管是人造材質管徑固定，握球無法使其變粗，重點在於抬高患肢高於心臟與輕微手指活動消腫！", explain: "正確答案是第 2 個！人工血管不需要握球運動，只要坐臥時枕頭墊高患肢、每小時輕輕張握手指 5 分鐘幫助回流即可。" },
+      { q: "如果是「自體動靜脈瘻管（AVF）」，每日等長握球運動的建議節奏為何？", opts: ["用力握軟球 10 秒後放鬆，每次約 15 分鐘，每天 3～4 次", "每 1 秒快速用力猛捏 100 下", "舉重啞鈴越重越好"], ans: 0, praise: "太棒了！每日進行握球運動，用力握軟球 10 秒後放鬆，每次約 15 分鐘、每天 3～4 次，動作平順不求猛力！", explain: "正確答案是第 1 個：用力握軟球 10 秒後放鬆，每次約 15 分鐘，每天 3～4 次。切記不是做健身，要溫和規律。" }
     ]
   },
   {
@@ -392,51 +325,28 @@ var STAGES = [
     isStage3: true,
     quizTitle: "📝 第 3 階段日常保養測驗",
     quiz: [
-      {
-        q: "洗腎結束後，想要在家做「熱敷或遠紅外線照射」保養血管，什麼時候才可以做？",
-        opts: ["洗腎剛拔完針回家馬上熱敷", "限「非洗腎日」（洗腎結束滿 24 小時後），且確認針孔無滲血、無紅腫發炎才可進行", "傷口正在流血或紅腫發熱時"],
-        ans: 1,
-        praise: "答對了！洗腎當日嚴禁熱敷與碰水，必須等洗腎結束滿 24 小時後、針孔已癒合無滲血紅腫，才可做熱敷或遠紅外線（每次 40 分鐘，距離 20～30 公分）！",
-        explain: "正確答案是第 2 個：限「非洗腎日」且滿 24 小時後針孔無滲血紅腫才可進行，洗腎當日熱敷會造成針孔大出血喔！",
-        mp3Ok: "audio/s3_ok1.mp3", mp3No: "audio/s3_no1.mp3"
-      },
-      {
-        q: "返家後若穿刺針孔突然滲血，正確的緊急處理方式為何？",
-        opts: ["立即用無菌紗布直接加壓止血 10～15 分鐘（力道以不滲血且仍摸得到震顫感為原則），超過 20 分鐘未止血立即就醫", "用綁帶死命勒緊整支手臂直到手發紫", "直接用水沖洗傷口"],
-        ans: 0,
-        praise: "完全正確！直接用無菌紗布加壓 10～15 分鐘，同時確認手指能摸到血管震顫感，若超過 20 分鐘仍未止血請立即就醫！",
-        explain: "正確答案是第 1 個：加壓止血力道要適中，不能綁死到摸不到震顫感，超過 20 分鐘仍滲血需馬上就醫。",
-        mp3Ok: "audio/s3_ok2.mp3", mp3No: "audio/s3_no2.mp3"
-      }
+      { q: "洗腎結束後，想要在家做「熱敷或遠紅外線照射」保養血管，什麼時候才可以做？", opts: ["洗腎剛拔完針回家馬上熱敷", "限「非洗腎日」（洗腎結束滿 24 小時後），且確認針孔無滲血、無紅腫發炎才可進行", "傷口正在流血或紅腫發熱時"], ans: 1, praise: "答對了！洗腎當日嚴禁熱敷與碰水，必須等洗腎結束滿 24 小時後、針孔已癒合無滲血紅腫，才可做熱敷或遠紅外線（每次 40 分鐘，距離 20～30 公分）！", explain: "正確答案是第 2 個：限「非洗腎日」且滿 24 小時後針孔無滲血紅腫才可進行，洗腎當日熱敷會造成針孔大出血喔！" },
+      { q: "返家後若穿刺針孔突然滲血，正確的緊急處理方式為何？", opts: ["立即用無菌紗布直接加壓止血 10～15 分鐘（力道以不滲血且仍摸得到震顫感為原則），超過 20 分鐘未止血立即就醫", "用綁帶死命勒緊整支手臂直到手發紫", "直接用水沖洗傷口"], ans: 0, praise: "完全正確！直接用無菌紗布加壓 10～15 分鐘，同時確認手指能摸到血管震顫感，若超過 20 分鐘仍未止血請立即就醫！", explain: "正確答案是第 1 個：加壓止血力道要適中，不能綁死到摸不到震顫感，超過 20 分鐘仍滲血需馬上就醫。" }
     ]
   }
 ];
 
 var TYPES = [
-  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管 (AVF)】：系統已為您自動切換為「自體廔管」照護模式，第 2、3 階段將高亮握球與保養重點。" },
-  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管 (AVF)】：系統已為您自動切換為「自體廔管」照護模式，第 2、3 階段將高亮握球與屈肘運動重點。" },
+  { k: "AVF_F", name: "前臂自體 (AVF)", f: "images/stage0_avf_forearm.png", tip: "✅ 已選【前臂自體廔管 (AVF)】：系統已自動切換為「自體廔管」照護模式，第 2、3 階段將高亮握球與保養重點。" },
+  { k: "AVF_U", name: "上臂自體 (AVF)", f: "images/stage0_avf_upper.png", tip: "✅ 已選【上臂自體廔管 (AVF)】：系統已自動切換為「自體廔管」照護模式，第 2、3 階段將高亮握球與屈肘運動重點。" },
   { k: "AVG_FS", name: "前臂人工－直型", f: "images/stage0_avg_forearm_straight.png", tip: "✅ 已選【前臂直型人工血管 (AVG)】：系統已自動切換為「人工血管」模式（不需握球，著重抬高消腫與防感染）。" },
-  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", isU: true, tip: "✅ 已選【前臂 U 型人工血管 (AVG)】：請在下方選擇「內動外靜」或「外動內靜」，系統將自動標示您的血流起點與終點！" },
+  { k: "AVG_FU", name: "前臂人工－U 型", f: "images/stage0_avg_forearm_u.png", tip: "✅ 已選【前臂 U 型人工血管 (AVG)】：請在下方選擇「內動外靜」或「外動內靜」，系統將自動標示您的血流起點與終點！" },
   { k: "AVG_US", name: "上臂人工－直型", f: "images/stage0_avg_upper_straight.png", tip: "✅ 已選【上臂直型人工血管 (AVG)】：系統已自動切換為「人工血管」模式（不需握球，上臂嚴禁量血壓與壓迫）。" },
-  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", isU: true, tip: "✅ 已選【上臂 U 型人工血管 (AVG)】：請在下方選擇「內動外靜」或「外動內靜」，系統將自動標示您的血流起點與終點！" },
+  { k: "AVG_UU", name: "上臂人工－U 型", f: "images/stage0_avg_upper_u.png", tip: "✅ 已選【上臂 U 型人工血管 (AVG)】：請在下方選擇「內動外靜」或「外動內靜」，系統將自動標示您的血流起點與終點！" },
   { k: "UNKNOWN", name: "我還不確定", f: "", tip: "✅ 已記錄【尚未確定】：下次洗腎時可請護理師對照上方的血管圖幫您點選。" }
 ];
 
-// ==========================================
-// ⚙️ 【系統核心區】
-// ==========================================
 var API = (location.origin && location.origin.indexOf("http") === 0) ? location.origin : "";
 var au = null;
 var soundEnabled = true;
-var state = {
-  stageIdx: 0,
-  selectedType: "",
-  uDirection: "" // "IN_A_OUT_V" (內動外靜) | "OUT_A_IN_V" (外動內靜)
-};
+var state = { stageIdx: 0, selectedType: "", uDirection: "" };
 
-function isUserAVG() {
-  return state.selectedType && state.selectedType.indexOf("AVG_") === 0;
-}
+function isUserAVG() { return state.selectedType && state.selectedType.indexOf("AVG_") === 0; }
 
 function getSelectedTypeLabel() {
   var found = TYPES.find(function(x) { return x.k === state.selectedType; });
@@ -450,3 +360,24 @@ function getSelectedTypeLabel() {
 function getPathwayDescription() {
   if (state.selectedType === "AVG_FU" || state.selectedType === "AVG_UU") {
     var part = (state.selectedType === "AVG_FU") ? "前臂 U 型人工血管" : "上臂 U 型人工血管";
+    if (state.uDirection === "IN_A_OUT_V") {
+      return "📍 您的專屬路徑（" + part + "－內動外靜）：<strong>起點在「內側（小指側）動脈端」</strong>（震顫最強），繞過 U 型彎後，<strong>終點在「外側（大拇指側）靜脈端」</strong>回流。請沿兩側直線段輕觸確認震顫感（U 型轉彎處勿重壓或打針）。";
+    } else if (state.uDirection === "OUT_A_IN_V") {
+      return "📍 您的專屬路徑（" + part + "－外動內靜）：<strong>起點在「外側（大拇指側）動脈端」</strong>（震顫最強），繞過 U 型彎後，<strong>終點在「內側（小指側）靜脈端」</strong>回流。請沿兩側直線段輕觸確認震顫感（U 型轉彎處勿重壓或打針）。";
+    }
+    return "📍 您的專屬路徑（" + part + "）：請在「入門篇」點選「內動外靜」或「外動內靜」，系統即可標示動脈起點與靜脈終點；檢查時請輕觸兩側直線段。";
+  } else if (state.selectedType === "AVG_FS" || state.selectedType === "AVG_US") {
+    return "📍 您的專屬路徑（直型人工血管）：<strong>起點在動脈吻合端</strong>（震顫最強），沿著人工軟管直線走向<strong>終點靜脈回流端</strong>，請用指腹沿線輕觸確認震顫感。";
+  } else if (state.selectedType === "AVF_F") {
+    return "📍 您的專屬路徑（前臂自體廔管）：<strong>起點在手腕處動靜脈吻合口</strong>（震顫最強），沿著前臂靜脈向上延伸至手肘方向，請用指腹輕觸確認震顫感。";
+  } else if (state.selectedType === "AVF_U") {
+    return "📍 您的專屬路徑（上臂自體廔管）：<strong>起點在手肘上方動靜脈吻合口</strong>（震顫最強），沿著上臂內側靜脈向上延伸至腋下方向，請用指腹輕觸確認震顫感。";
+  }
+  return "📍 請用食指、中指、無名指指腹輕觸吻合處起點與沿線血管終點，確認是否有持續、穩定的震顫感（Thrill）。";
+}
+
+function playVoice(mp3Path, fallbackText, lang) {
+  if (au) { au.pause(); au = null; }
+  if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
+  var targetMp3 = (lang === "tw" && mp3Path) ? mp3Path.replace(".mp3", "_tw.mp3") : mp3Path;
+  if (targetMp3 && API) {
